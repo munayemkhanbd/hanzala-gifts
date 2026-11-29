@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hanzala-gifts.vercel.app/sitemap.xml
