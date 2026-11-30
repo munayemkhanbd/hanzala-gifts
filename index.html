@@ -282,27 +282,86 @@
         html { scroll-behavior: auto; }
         .btn { transition: none; }
       }
+/* ---------- Premium refresh ---------- */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.97);border-bottom:1px solid var(--line)}
+.site-header .wrap{max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-family:"DM Serif Display",Georgia,serif;font-size:1.5rem;color:var(--ink)}
+.brand em{font-style:normal;color:var(--accent)}
+.site-nav{display:flex;gap:22px;flex-wrap:wrap}
+.site-nav a{font-weight:600;font-size:.95rem;color:var(--ink)}
+.site-nav a:hover{color:var(--accent)}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#d9a441;font-weight:700;margin:0 0 14px}
+.hero{background:radial-gradient(900px 480px at 85% -10%,#1d5c3a 0%,transparent 60%),linear-gradient(180deg,#123524,#0d2b20);color:#f7f3ea;border-radius:0}
+.hero h1{color:#f7f3ea}
+.hero h1 em{color:#d9a441}
+.hero p{color:#d8e2d4}
+.hero .btn-primary{background:#c9973f;color:#241a05}
+.hero .btn-primary:hover{background:#d9a441}
+.hero .btn-ghost{border-color:rgba(247,243,234,.65);color:#f7f3ea}
+.hero .btn-ghost:hover{border-color:#f7f3ea;color:#fff}
+.trust-strip{background:#fff;border-bottom:1px solid var(--line)}
+.trust-strip .trust-grid{max-width:1180px;margin:0 auto;padding:20px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.trust-item{display:flex;gap:12px;align-items:flex-start}
+.trust-item .tick{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.trust-item b{display:block;font-size:.98rem}
+.trust-item span{font-size:.88rem;color:var(--ink-soft)}
+.postage{display:block;font-size:.9rem;color:var(--ink-soft);margin:2px 0 10px}
+.card .body{display:flex;flex-direction:column}
+.card .body .btn{margin-top:auto;width:100%;justify-content:center}
+.card .body>.row{margin-top:auto}
+.card .row{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px}
+.reviews-note p{margin:6px 0 0}
+.grid-section .section-head{flex-direction:column;align-items:center;text-align:center;gap:6px}
+.promise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.promise-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.promise-card h3{font-family:"DM Serif Display",Georgia,serif;font-size:1.15rem;margin:0 0 6px}
+.promise-card p{margin:0;color:var(--ink-soft);font-size:.95rem}
+.note-section{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;padding:44px 0}
+.note-section blockquote{font-family:"DM Serif Display",Georgia,serif;font-size:1.6rem;line-height:1.4;max-width:720px;margin:0 auto 10px;color:var(--ink)}
+.note-section .note-by{color:var(--ink-soft);font-size:.92rem}
+.reviews-note{max-width:640px;margin:24px auto 0;background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:18px 20px;color:var(--ink-soft)}
+.reviews-note b{color:var(--ink)}
+footer{background:#10231b;color:#cfd8cf;margin-top:0;border-top:0}
+footer strong{color:#f7f3ea}
+footer a{color:#f7f3ea}
+@media(max-width:760px){.trust-strip .trust-grid{grid-template-columns:1fr}.promise-grid{grid-template-columns:1fr}.site-nav{display:none}.note-section blockquote{font-size:1.3rem}}
     </style>
   </head>
   <body>
+<header class="site-header">
+<div class="wrap">
+<a class="brand" href="#">Hanzala <em>Gifts</em></a>
+<nav class="site-nav" aria-label="Main">
+<a href="#shop">Shop</a>
+<a href="#how">How it works</a>
+<a href="#reviews">Reviews</a>
+<a href="#faq">FAQ</a>
+</nav>
+</div>
+</header>
+
     <main>
       <!-- Hero -->
       <section class="hero">
         <div class="wrap">
+          <p class="eyebrow">Personalised gifts · Made to order in the UK</p>
           <h1>Personalised gifts, <em>made for someone</em> you love.</h1>
           <p>Hanzala Gifts is a small UK gift shop for personalised gifts London shoppers can order online. Every item is made to order — add a name, a photo or a message and we print it just for you.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#personalise">Personalise a mug — £14.99</a>
             <a class="btn btn-ghost" href="#shop">Browse all gifts</a>
           </div>
-          <div class="hero-meta">
-            <span>Made to order in the UK</span>
-            <span>Secure card payment with Stripe</span>
-            <span>Mugs delivered in 3–5 business days</span>
-            <span>Mug names printed up to 16 characters</span>
-          </div>
         </div>
       </section>
+
+<!-- Trust badges -->
+<section class="trust-strip" aria-label="Why shop with Hanzala Gifts">
+<div class="wrap trust-grid">
+<div class="trust-item"><span class="tick">✓</span><div><b>Made to order in the UK</b><span>Every gift is printed just for you.</span></div></div>
+<div class="trust-item"><span class="tick">✓</span><div><b>Secure card payment with Stripe</b><span>Pay safely by card at checkout.</span></div></div>
+<div class="trust-item"><span class="tick">✓</span><div><b>3–5 business day delivery</b><span>Posted to anywhere in the UK.</span></div></div>
+</div>
+</section>
 
       <!-- Christmas note -->
       <section class="xmas">
@@ -312,7 +371,7 @@
       </section>
 
       <!-- How it works -->
-      <section class="steps">
+      <section class="steps" id="how">
         <div class="wrap">
           <div class="section-head"><h2>How it works</h2></div>
           <div class="steps-grid">
@@ -436,7 +495,7 @@
       <section class="grid-section" id="shop">
         <div class="wrap">
           <div class="section-head">
-            <h2>Shop by who it's for</h2>
+            <h2>Best sellers</h2>
             <p>5 made-to-order gifts, printed in the UK.</p>
           </div>
           <nav class="shop-nav" aria-label="Shop by who it's for">
@@ -455,8 +514,8 @@
                 <p class="perfect-for"><strong>Perfect for:</strong> birthdays, thank-yous, or just because</p>
                 <p class="delivery-line">UK delivery in 3–5 business days · £2.99 postage</p>
                 <div class="row">
-                  <span class="price">£14.99</span>
-                  <a class="btn btn-primary btn-small" href="#personalise">Personalise this mug</a>
+                  <span class="price">£14.99</span><span class="postage">+ £2.99 UK postage</span>
+                  <a class="btn btn-primary btn-small" href="https://buy.stripe.com/fZuaEXda5gOk4A1cutbwk02" target="_blank" rel="noopener">Order Mug — £14.99</a>
                 </div>
               </div>
             </article>
@@ -479,7 +538,7 @@
                 <p>Soft cotton tee with your text or artwork printed on the front.</p>
                 <p class="gift-line">A gift for family &amp; friends</p>
                 <p class="delivery-line">Made to order · UK delivery in 3–5 business days</p>
-                <div class="row"><span class="price">£17.99</span></div><label>Size: <select name="tshirt-size" aria-label="T-Shirt size"><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><a class="btn btn-primary btn-small" href="https://buy.stripe.com/cNi4gzda541yd6xfGFbwk06" target="_blank" rel="noopener">Order T-Shirt — £20.99</a>
+                <div class="row"><span class="price">£17.99</span><span class="postage">+ £2.99 UK postage</span></div><label>Size: <select name="tshirt-size" aria-label="T-Shirt size"><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><a class="btn btn-primary btn-small" href="https://buy.stripe.com/cNi4gzda541yd6xfGFbwk06" target="_blank" rel="noopener">Order T-Shirt — £20.99</a>
               </div>
             </article>
 
@@ -490,7 +549,7 @@
                 <p>Warm pullover hoodie with a front pocket, printed your way.</p>
                 <p class="gift-line">A gift for a partner, family or friends</p>
                 <p class="delivery-line">Made to order · UK delivery in 3–5 business days</p>
-                <div class="row"><span class="price">£30.99</span></div><label>Size: <select name="hoodie-size" aria-label="Hoodie size"><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><a class="btn btn-primary btn-small" href="https://buy.stripe.com/00wcN50nj8hO6I9665bwk05" target="_blank" rel="noopener">Order Hoodie — £33.98</a>
+                <div class="row"><span class="price">£30.99</span><span class="postage">+ £2.99 UK postage</span></div><label>Size: <select name="hoodie-size" aria-label="Hoodie size"><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><a class="btn btn-primary btn-small" href="https://buy.stripe.com/00wcN50nj8hO6I9665bwk05" target="_blank" rel="noopener">Order Hoodie — £33.98</a>
               </div>
             </article>
 
@@ -512,7 +571,7 @@
                 <p>Your favourite photo stretched on canvas, ready to hang.</p>
                 <p class="gift-line">A gift for family — birthdays, anniversaries and new homes</p>
                 <p class="delivery-line">Made to order · UK delivery in 3–5 business days</p>
-                <div class="row"><span class="price">£25.99</span></div><a class="btn btn-primary btn-small" href="https://buy.stripe.com/00wdR93zveGc0jLamlbwk04" target="_blank" rel="noopener">Order Canvas Print — £28.98</a>
+                <div class="row"><span class="price">£25.99</span><span class="postage">+ £2.99 UK postage</span></div><a class="btn btn-primary btn-small" href="https://buy.stripe.com/00wdR93zveGc0jLamlbwk04" target="_blank" rel="noopener">Order Canvas Print — £28.98</a>
                 
               </div>
             
@@ -564,7 +623,7 @@
                 <p class="perfect-for"><strong>Perfect for:</strong> end-of-term thank-yous, Christmas and leaving gifts</p>
                 <p class="delivery-line">Made to order · UK delivery in 3–5 business days</p>
                 <div class="row">
-          <span class="price">£14.99</span>
+          <span class="price">£14.99</span><span class="postage">+ £2.99 UK postage</span>
           <a class="btn btn-primary btn-small" href="https://buy.stripe.com/00w3cvda569G2rTfGFbwk03" target="_blank" rel="noopener">Order Teacher Mug — £17.98</a>
         </div>
               </div>
@@ -592,13 +651,30 @@
       <!-- About the shop -->
       <section class="maker">
         <div class="wrap">
-          <div class="section-head"><h2>Made to order, by a small UK shop</h2></div>
+          <div class="section-head"><h2>The Hanzala promise</h2></div>
           <p class="maker-text">Hanzala Gifts is a small UK gift shop, and nothing here sits on a shelf waiting to be sold. You choose the name, photo or message, check how it looks in the preview, and pay securely by card — then your gift is printed to order and posted to you anywhere in the UK. Because every item is made for one person, we take care with the details, and if anything arrives faulty or damaged, we'll put it right.</p>
+<div class="promise-grid">
+<div class="promise-card"><h3>Made to order in the UK</h3><p>Nothing here sits on a shelf. Your gift is printed just for you, after you order.</p></div>
+<div class="promise-card"><h3>Secure card payment</h3><p>Pay safely by card through Stripe, with your delivery details collected at checkout.</p></div>
+<div class="promise-card"><h3>Delivered in 3–5 business days</h3><p>Your gift is posted to anywhere in the UK and arrives in 3–5 business days.</p></div>
+</div>
         </div>
       </section>
 
       <!-- FAQ -->
-      <section class="faq">
+<!-- A note from the shop -->
+<section class="note-section" id="reviews">
+<div class="wrap">
+<blockquote>“A gift feels different when it carries a name — that is why every order is printed one at a time, for one person.”</blockquote>
+<p class="note-by">— Hanzala Gifts, a small UK gift shop</p>
+<div class="reviews-note">
+<b>What our customers say</b>
+<p>We are a new little shop, so there are no customer reviews here yet. Reviews from real customers will appear here after orders arrive.</p>
+</div>
+</div>
+</section>
+
+      <section class="faq" id="faq">
         <div class="wrap">
           <div class="section-head"><h2>Questions, answered</h2></div>
           <details>
