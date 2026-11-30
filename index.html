@@ -685,7 +685,11 @@
         if (errorEl) errorEl.hidden = true;
         var addressLines = [getValue("deliveryName"), getValue("deliveryAddress1"), getValue("deliveryAddress2"), getValue("deliveryCity"), getValue("deliveryPostcode")].filter(Boolean);
         var bodyText = "New Hanzala Gifts order\n\nProduct: Personalised Ceramic Mug - £14.99 + £2.99 UK postage\nName to print on the mug: " + (getValue("nameInput") || "(not entered)") + "\n\nDelivery address:\n" + addressLines.join("\n") + "\n\nPhone: " + (getValue("deliveryPhone") || "(not given)");
-        window.location.href = "mailto:munayemkhan.bd@gmail.com?subject=" + encodeURIComponent("New Hanzala Gifts order") + "&body=" + encodeURIComponent(bodyText);
+        var mailLink = document.createElement("a");
+            mailLink.href = "mailto:munayemkhan.bd@gmail.com?subject=" + encodeURIComponent("New Hanzala Gifts order") + "&body=" + encodeURIComponent(bodyText);
+            document.body.appendChild(mailLink);
+            mailLink.click();
+            document.body.removeChild(mailLink);
       });
     });
   })();
