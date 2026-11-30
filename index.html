@@ -187,6 +187,12 @@
       }
       .font-opt[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 700; }
       .pay-note { font-size: .9rem; color: var(--ink-soft); margin: 0; }
+      .delivery-address { margin-top: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+      .delivery-address h3 { margin: 0 0 4px; font-size: 1.15rem; }
+      .delivery-address .delivery-hint { margin: 0 0 14px; color: var(--ink-soft); }
+      .delivery-address .field { margin-bottom: 12px; }
+      .address-error { color: #a61e1e; font-weight: 600; margin: 12px 0 0; }
+      .delivery-note { font-size: .9rem; color: var(--ink-soft); margin: 12px 0 0; }
       .pay-note strong { color: var(--ink); }
 
       /* ---------- Grid ---------- */
@@ -372,7 +378,37 @@
                   <button type="button" class="font-opt font-sans" data-font="font-sans" aria-pressed="false">Bold</button>
                 </div>
               </div>
-              <a class="btn btn-primary" href="https://buy.stripe.com/fZuaEXda5gOk4A1cutbwk02" target="_blank" rel="noopener">Pay securely with Stripe</a>
+              <section class="delivery-address" id="deliveryAddress" aria-labelledby="deliveryAddressHeading">
+        <h3 id="deliveryAddressHeading">Delivery address</h3>
+        <p class="delivery-hint">Enter the address you would like your gift delivered to.</p>
+        <div class="field">
+          <label for="deliveryName">Full name (for delivery) *</label>
+          <input type="text" id="deliveryName" name="deliveryName" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="deliveryAddress1">Address line 1 *</label>
+          <input type="text" id="deliveryAddress1" name="deliveryAddress1" autocomplete="address-line1" required />
+        </div>
+        <div class="field">
+          <label for="deliveryAddress2">Address line 2 (optional)</label>
+          <input type="text" id="deliveryAddress2" name="deliveryAddress2" autocomplete="address-line2" />
+        </div>
+        <div class="field">
+          <label for="deliveryCity">Town / City *</label>
+          <input type="text" id="deliveryCity" name="deliveryCity" autocomplete="address-level2" required />
+        </div>
+        <div class="field">
+          <label for="deliveryPostcode">Postcode *</label>
+          <input type="text" id="deliveryPostcode" name="deliveryPostcode" autocomplete="postal-code" required />
+        </div>
+        <div class="field">
+          <label for="deliveryPhone">Phone (optional)</label>
+          <input type="text" id="deliveryPhone" name="deliveryPhone" autocomplete="tel" inputmode="tel" />
+        </div>
+        <p class="address-error" id="addressError" role="alert" hidden>Please fill in your full name, address line 1, town / city and postcode before paying.</p>
+        <p class="delivery-note">Your delivery address is sent to us by email when you tap Pay — you do not need to message us separately.</p>
+      </section>
+      <a class="btn btn-primary" href="https://buy.stripe.com/fZuaEXda5gOk4A1cutbwk02" target="_blank" rel="noopener">Pay securely with Stripe</a>
               <p class="pay-note">This preview is just to help you picture the design — <strong>the name you type here stays on this page</strong> and isn't sent with your payment. At checkout, Stripe collects your payment and delivery details. Because every mug is made to order and printed exactly as typed, please double-check the spelling in the preview before you pay.</p>
             </div>
           </div>
@@ -616,6 +652,43 @@
           }
         }
         input.addEventListener('input', render);
+
+  // Delivery address: check the address form before opening Stripe,
+  // and email the order details to the shop first.
+  (function () {
+    var payLinks = document.querySelectorAll('a[href*="buy.stripe.com"]');
+    var errorEl = document.getElementById("addressError");
+    function getValue(id) {
+      var el = document.getElementById(id);
+      return el ? el.value.trim() : "";
+    }
+    payLinks.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        var missing = [];
+        if (!getValue("deliveryName")) missing.push("full name");
+        if (!getValue("deliveryAddress1")) missing.push("address line 1");
+        if (!getValue("deliveryCity")) missing.push("town / city");
+        if (!getValue("deliveryPostcode")) missing.push("postcode");
+        if (missing.length) {
+          event.preventDefault();
+          if (errorEl) {
+            errorEl.textContent = "Please fill in your " + missing.join(", ") + " before paying.";
+            errorEl.hidden = false;
+          }
+          var form = document.getElementById("deliveryAddress");
+          if (form) form.scrollIntoView({ behavior: "smooth", block: "center" });
+          var firstIds = { "full name": "deliveryName", "address line 1": "deliveryAddress1", "town / city": "deliveryCity", postcode: "deliveryPostcode" };
+          var firstEl = document.getElementById(firstIds[missing[0]]);
+          if (firstEl) firstEl.focus();
+          return;
+        }
+        if (errorEl) errorEl.hidden = true;
+        var addressLines = [getValue("deliveryName"), getValue("deliveryAddress1"), getValue("deliveryAddress2"), getValue("deliveryCity"), getValue("deliveryPostcode")].filter(Boolean);
+        var bodyText = "New Hanzala Gifts order\n\nProduct: Personalised Ceramic Mug - £14.99 + £2.99 UK postage\nName to print on the mug: " + (getValue("nameInput") || "(not entered)") + "\n\nDelivery address:\n" + addressLines.join("\n") + "\n\nPhone: " + (getValue("deliveryPhone") || "(not given)");
+        window.location.href = "mailto:munayemkhan.bd@gmail.com?subject=" + encodeURIComponent("New Hanzala Gifts order") + "&body=" + encodeURIComponent(bodyText);
+      });
+    });
+  })();
 
         var swatches = document.querySelectorAll('.swatch');
         swatches.forEach(function (btn) {
