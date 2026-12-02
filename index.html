@@ -878,7 +878,7 @@
     </footer>
 
 <script>
-      (function () {
+      document.addEventListener('DOMContentLoaded', function () {
         var PRODUCTS = {
           mug: { title: 'Personalised Ceramic Mug', price: '£14.99', total: '£14.99', stripe: 'https://buy.stripe.com/fZuaEXda5gOk4A1cutbwk02', desc: 'Your name or message printed on a glossy 11oz mug. Dishwasher safe.', delivery: 'UK delivery in 3–5 business days · £2.99 postage', hasSize: false, hasPreview: true },
           teacher: { title: 'Teacher Mug', price: '£14.99', total: '£17.98', stripe: 'https://buy.stripe.com/00w3cvda569G2rTfGFbwk03', desc: '“Best Teacher Ever” design — a thank-you they’ll actually keep.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: false, hasPreview: false },
@@ -1121,7 +1121,7 @@
         });
         showPage(1);
         renderName();
-      })();
+      });
 </script>
   
 <div class="detail-overlay" id="productDetail" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
