@@ -12,9 +12,12 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://hanzala-gifts.vercel.app/" />
     <meta property="og:site_name" content="Hanzala Gifts" />
+    <meta property="og:image" content="https://hanzala-gifts.vercel.app/assets/img-02.jpg" />
+    <meta property="og:image:alt" content="White personalised ceramic mug from Hanzala Gifts" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Hanzala Gifts | Personalised Mugs &amp; Gifts UK" />
     <meta name="twitter:description" content="Personalised Christmas gifts made to order in Shirley, Solihull — mugs, teacher gifts, t-shirts, hoodies &amp; canvas. Secret Santa under £15. UK delivery 3–5 days." />
+    <meta name="twitter:image" content="https://hanzala-gifts.vercel.app/assets/img-02.jpg" />
     <script type="application/ld+json">
     {
   "@context": "https://schema.org",
@@ -903,6 +906,7 @@
         var detailPrice = document.getElementById('detailPrice');
         var detailDelivery = document.getElementById('detailDelivery');
         var detailPayTotal = document.getElementById('detailPayTotal');
+        var detailPostage = document.getElementById('detailPostage');
         var step1 = document.getElementById('detailStep1');
         var step2 = document.getElementById('detailStep2');
         var mugOptions = document.getElementById('detailMugOptions');
@@ -1016,12 +1020,13 @@
           detailPrice.textContent = p.price;
           detailDelivery.textContent = p.delivery;
           detailPayTotal.textContent = p.total;
+          if (detailPostage) detailPostage.hidden = (p.total === p.price);
           mugOptions.hidden = !p.hasPreview;
           if (photoField) photoField.hidden = !(p.hasPreview || p.hasPhoto);
           sizeField.hidden = !p.hasSize;
           if (sizeSelect) {
-            if (key === 'bodysuit') { sizeSelect.innerHTML = '<option>6M</option><option>12M</option><option>18M</option><option>24M</option>'; }
-            else { sizeSelect.innerHTML = '<option>S</option><option>M</option><option>L</option><option>XL</option>'; }
+            if (key === 'bodysuit') { sizeSelect.innerHTML = '<option value="">Choose a size</option><option>6M</option><option>12M</option><option>18M</option><option>24M</option>'; }
+            else { sizeSelect.innerHTML = '<option value="">Choose a size</option><option>S</option><option>M</option><option>L</option><option>XL</option>'; }
           }
           if (errorEl) errorEl.hidden = true;
           renderName();
@@ -1084,6 +1089,14 @@
             return;
           }
           if (errorEl) errorEl.hidden = true;
+          if (p.hasSize && !sizeSelect.value) {
+            if (errorEl) {
+              errorEl.textContent = 'Please choose a size before paying.';
+              errorEl.hidden = false;
+            }
+            if (sizeSelect) sizeSelect.focus();
+            return;
+          }
           if (!p.stripe) {
             if (errorEl) {
               errorEl.textContent = 'This item’s payment link is being set up — please check back soon, or email us to order.';
@@ -1095,7 +1108,8 @@
           var nameLine = 'Name to print: ' + (getValue('nameInput') || '(not entered)');
           var photoLine = photoAdded ? '\nPhoto: yes — the customer will attach the photo to this email' : '';
           var sizeLine = p.hasSize ? '\nSize: ' + sizeSelect.value : '';
-          var bodyText = 'New Hanzala Gifts order\n\nProduct: ' + p.title + ' - ' + p.price + ' + £2.99 UK postage' + sizeLine + '\n' + nameLine + photoLine + '\n\nDelivery address:\n' + addressLines.join('\n') + '\n\nPhone: ' + (getValue('deliveryPhone') || '(not given)');
+          var postageNote = (p.total === p.price) ? ' (postage included)' : ' + £2.99 UK postage';
+          var bodyText = 'New Hanzala Gifts order\n\nProduct: ' + p.title + ' - ' + p.price + postageNote + sizeLine + '\n' + nameLine + photoLine + '\n\nDelivery address:\n' + addressLines.join('\n') + '\n\nPhone: ' + (getValue('deliveryPhone') || '(not given)');
           window.open(p.stripe, '_blank');
           setTimeout(function () {
             var mailLink = document.createElement('a');
@@ -1138,7 +1152,7 @@
     </div>
     <h2 id="detailTitle"></h2>
     <p class="detail-desc" id="detailDesc"></p>
-    <div class="row"><span class="price" id="detailPrice"></span><span class="postage">+ &pound;2.99 UK postage</span></div>
+    <div class="row"><span class="price" id="detailPrice"></span><span class="postage" id="detailPostage">+ &pound;2.99 UK postage</span></div>
     <p class="delivery-line" id="detailDelivery"></p>
     <div class="detail-step" id="detailStep1">
       <div class="field">
@@ -1175,7 +1189,7 @@
       </div>
       <div class="field" id="detailSizeField" hidden>
         <label for="detailSize">Size</label>
-        <select id="detailSize" aria-label="Size"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+        <select id="detailSize" aria-label="Size"><option value="">Choose a size</option><option>S</option><option>M</option><option>L</option><option>XL</option></select>
       </div>
       <div class="detail-actions">
         <button type="button" class="btn btn-primary" id="detailContinue">Continue</button>
