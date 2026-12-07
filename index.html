@@ -540,6 +540,12 @@
       .detail-step select { font: inherit; width: 100%; padding: 12px 14px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); }
       .detail-actions { display: flex; gap: 10px; margin-top: 20px; }
       .detail-actions .btn { flex: 1; }
+      .step-label { font-size: .9rem; font-weight: 700; letter-spacing: .02em; color: var(--accent); text-transform: uppercase; margin: 0 0 4px; }
+      .order-summary { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 16px; }
+      .order-summary .sum-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: .95rem; }
+      .order-summary .sum-row span:first-child { color: var(--ink-soft); }
+      .order-summary .sum-row.total { border-top: 1px solid var(--line); margin-top: 8px; padding-top: 10px; font-weight: 700; font-size: 1.05rem; }
+      .order-summary .sum-row.total span:first-child { color: var(--ink); }
       .detail-panel .pay-note { margin-top: 16px; }
       @media (max-width: 560px) {
         .detail-panel { padding: 18px 16px 40px; }
@@ -904,6 +910,136 @@
       </div>
     </footer>
 
+
+  
+<div class="detail-overlay" id="productDetail" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="detail-bar">
+    <div class="wrap">
+      <button type="button" class="btn btn-ghost btn-small" id="detailBack">&larr; Back to shop</button>
+    </div>
+  </div>
+  <div class="detail-panel">
+    <div class="detail-img" id="detailImgWrap">
+      <img id="detailImg" src="" alt="" />
+      <div class="mug-name font-script" id="mugName" style="color:#263238">Your Name<span class="sub">Hanzala Gifts</span></div>
+      <img class="mug-photo" id="mugPhoto" src="" alt="" />
+    </div>
+    <h2 id="detailTitle"></h2>
+    <p class="detail-desc" id="detailDesc"></p>
+    <div class="row"><span class="price" id="detailPrice"></span><span class="postage" id="detailPostage">+ &pound;2.99 UK postage</span></div>
+    <p class="delivery-line" id="detailDelivery"></p>
+    <p class="step-label" id="stepLabel"></p>
+    <div class="detail-step" id="detailStep1">
+      <div class="field">
+        <label for="nameInput">What name should we print?</label>
+        <input type="text" id="nameInput" maxlength="16" placeholder="e.g. Shahanaz" autocomplete="off" />
+        <p class="spell-echo" id="spellEcho" hidden>It will be printed exactly as typed: <strong id="spellEchoName"></strong> &middot; <span id="spellCount"></span>. Please check the spelling carefully.</p>
+      </div>
+      <div id="detailMugOptions" hidden>
+        <div class="field">
+          <label>Print colour</label>
+          <div class="swatches" role="group" aria-label="Print colour">
+                  <button type="button" class="swatch" data-color="#263238" style="background:#263238" aria-pressed="true" aria-label="Charcoal"></button>
+                  <button type="button" class="swatch" data-color="#b5502a" style="background:#b5502a" aria-pressed="false" aria-label="Terracotta"></button>
+                  <button type="button" class="swatch" data-color="#14604a" style="background:#14604a" aria-pressed="false" aria-label="Forest green"></button>
+                  <button type="button" class="swatch" data-color="#274690" style="background:#274690" aria-pressed="false" aria-label="Navy"></button>
+                  <button type="button" class="swatch" data-color="#9a6b14" style="background:#c08c1d" aria-pressed="false" aria-label="Gold"></button>
+                </div>
+        </div>
+        <div class="field">
+          <label>Lettering style</label>
+          <div class="font-opts" role="group" aria-label="Lettering style">
+                  <button type="button" class="font-opt font-script" data-font="font-script" aria-pressed="true">Handwritten</button>
+                  <button type="button" class="font-opt font-serif" data-font="font-serif" aria-pressed="false">Classic</button>
+                  <button type="button" class="font-opt font-sans" data-font="font-sans" aria-pressed="false">Bold</button>
+                </div>
+        </div>
+      </div>
+      <div class="field" id="detailPhotoField" hidden>
+        <label for="photoInput">Add a photo (optional)</label>
+        <input type="file" id="photoInput" accept="image/*" />
+        <img id="photoThumb" class="photo-thumb" hidden alt="Your photo" />
+        <p class="photo-hint" id="photoHint" hidden>Photo added. Please attach the same photo to the email that opens after you pay, so we can print it.</p>
+        <button type="button" class="btn btn-ghost btn-small" id="photoRemove" hidden>Remove photo</button>
+      </div>
+      <div class="field" id="detailSizeField" hidden>
+        <label for="detailSize">Size</label>
+        <select id="detailSize" aria-label="Size"><option value="">Choose a size</option><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+      </div>
+      <div class="field" id="detailColourField" hidden>
+        <label for="detailColour">Colour</label>
+        <select id="detailColour" aria-label="Colour"><option value="">Choose a colour</option><option>Pink/White</option><option>Navy</option></select>
+      </div>
+      <div class="field">
+        <label for="detailQty">Quantity</label>
+        <select id="detailQty" aria-label="Quantity"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      </div>
+      <p class="address-error" id="detailError" role="alert" hidden></p>
+      <div class="detail-actions">
+        <button type="button" class="btn btn-primary" id="detailContinue">Continue</button>
+      </div>
+    </div>
+    <div class="detail-step" id="detailStep2" hidden>
+      <section class="delivery-address" id="deliveryAddress" aria-labelledby="deliveryAddressHeading">
+                <h3 id="deliveryAddressHeading">Delivery address</h3>
+                <p class="delivery-hint">Enter the address you would like your gift delivered to.</p>
+                <div class="field">
+                  <label for="deliveryName">Full name (for delivery) *</label>
+                  <input type="text" id="deliveryName" name="deliveryName" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="deliveryAddress1">Address line 1 *</label>
+                  <input type="text" id="deliveryAddress1" name="deliveryAddress1" autocomplete="address-line1" required />
+                </div>
+                <div class="field">
+                  <label for="deliveryAddress2">Address line 2 (optional)</label>
+                  <input type="text" id="deliveryAddress2" name="deliveryAddress2" autocomplete="address-line2" />
+                </div>
+                <div class="field">
+                  <label for="deliveryCity">Town / City *</label>
+                  <input type="text" id="deliveryCity" name="deliveryCity" autocomplete="address-level2" required />
+                </div>
+                <div class="field">
+                  <label for="deliveryPostcode">Postcode *</label>
+                  <input type="text" id="deliveryPostcode" name="deliveryPostcode" autocomplete="postal-code" required />
+                </div>
+                <div class="field">
+                  <label for="deliveryEmail">Email address *</label>
+                  <input type="email" id="deliveryEmail" name="deliveryEmail" autocomplete="email" required />
+                </div>
+                <div class="field">
+                  <label for="deliveryPhone">Phone (optional)</label>
+                  <input type="text" id="deliveryPhone" name="deliveryPhone" autocomplete="tel" inputmode="tel" />
+                </div>
+                <p class="address-error" id="addressError" role="alert" hidden>Please fill in your full name, address line 1, town / city and postcode before paying.</p>
+                <p class="delivery-note">Your delivery address is sent to us by email when you tap Pay — you do not need to message us separately.</p>
+              </section>
+      <div class="detail-actions">
+        <button type="button" class="btn btn-ghost" id="detailBackStep">&larr; Back</button>
+        <button type="button" class="btn btn-primary" id="detailPay">Continue to payment &mdash; <span id="detailPayTotal"></span></button>
+      </div>
+    </div>
+    <div class="detail-step" id="detailStep3" hidden>
+      <h3>Review &amp; pay</h3>
+      <p class="delivery-hint">Check your order below, then pay securely.</p>
+      <div class="order-summary" id="orderSummary" aria-live="polite"></div>
+      <div id="payStripeWrap" hidden>
+        <p class="delivery-hint">Pay securely with Stripe &mdash; card, Apple Pay or Google Pay.</p>
+        <p class="delivery-note" id="qtyNote" hidden>You ordered more than one &mdash; the Stripe link below pays for one item. After you order, we will email you a link for the rest.</p>
+      </div>
+      <div id="paySetupWrap" hidden>
+        <p class="delivery-hint">Online payment for this item is being set up &mdash; you can still order it now by email and we will send you a payment link.</p>
+      </div>
+      <div class="detail-actions">
+        <button type="button" class="btn btn-ghost" id="detailBackStep2">&larr; Back</button>
+        <button type="button" class="btn btn-primary" id="detailPayStripe" hidden>Pay securely &mdash; <span id="detailPayStripeTotal"></span></button>
+        <button type="button" class="btn btn-primary" id="detailEmailOrder" hidden>Email us to order</button>
+      </div>
+    </div>
+    <p class="pay-note">Your name is printed exactly as typed &mdash; please double-check the spelling before you pay.</p>
+  </div>
+</div>
+
 <script>
       (function () {
         var PRODUCTS = {
@@ -944,6 +1080,10 @@
         var spellEchoName = document.getElementById('spellEchoName');
         var spellCount = document.getElementById('spellCount');
         var errorEl = document.getElementById('addressError');
+        var step3 = document.getElementById('detailStep3');
+        var stepLabel = document.getElementById('stepLabel');
+        var qtySelect = document.getElementById('detailQty');
+        var detailError = document.getElementById('detailError');
         var current = null;
 
         function renderName() {
@@ -1029,9 +1169,26 @@
         function showStep(n) {
           step1.hidden = n !== 1;
           step2.hidden = n !== 2;
+          if (step3) step3.hidden = n !== 3;
+          if (stepLabel) stepLabel.textContent = n === 1 ? 'Step 1 of 3 \u2014 Personalise your gift' : n === 2 ? 'Step 2 of 3 \u2014 Delivery address' : 'Step 3 of 3 \u2014 Review & pay';
           overlay.scrollTop = 0;
           window.scrollTo(0, 0);
         }
+
+        function money(n) { return '\u00a3' + n.toFixed(2); }
+        function priceNum(s) { return parseFloat(String(s).replace('\u00a3', '')) || 0; }
+        function postageFor(p) { return p.total === p.price ? 0 : 2.99; }
+        function orderQty() { return qtySelect ? (parseInt(qtySelect.value, 10) || 1) : 1; }
+        function orderTotal(p) { return priceNum(p.price) * orderQty() + postageFor(p); }
+        function updateTotals() {
+          var p = current ? PRODUCTS[current] : null;
+          if (!p) return;
+          var t = money(orderTotal(p));
+          detailPayTotal.textContent = t;
+          var stripeTotal = document.getElementById('detailPayStripeTotal');
+          if (stripeTotal) stripeTotal.textContent = t;
+        }
+        function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
         function openDetail(key) {
           var p = PRODUCTS[key];
@@ -1045,7 +1202,7 @@
           detailDesc.textContent = p.desc;
           detailPrice.textContent = p.price;
           detailDelivery.textContent = p.delivery;
-          detailPayTotal.textContent = p.total;
+          updateTotals();
           if (detailPostage) detailPostage.hidden = (p.total === p.price);
           mugOptions.hidden = !p.hasPreview;
           if (photoField) photoField.hidden = !(p.hasPreview || p.hasPhoto);
@@ -1054,9 +1211,12 @@
           if (sizeSelect) {
             if (key === 'bodysuit') { sizeSelect.innerHTML = '<option value="">Choose a size</option><option>6M</option><option>12M</option><option>18M</option><option>24M</option>'; }
             else if (key === 'dogtee') { sizeSelect.innerHTML = '<option value="">Choose a size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option>'; }
-            else { sizeSelect.innerHTML = '<option value="">Choose a size</option><option>S</option><option>M</option><option>L</option><option>XL</option>'; }
+            else { sizeSelect.innerHTML = '<option value="">Choose a size</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option>'; }
           }
           if (errorEl) errorEl.hidden = true;
+          if (detailError) detailError.hidden = true;
+          if (qtySelect) qtySelect.value = '1';
+          updateTotals();
           renderName();
           renderPhoto();
           showStep(1);
@@ -1087,7 +1247,21 @@
         });
 
         document.getElementById('detailBack').addEventListener('click', closeDetail);
-        document.getElementById('detailContinue').addEventListener('click', function () { showStep(2); });
+        document.getElementById('detailContinue').addEventListener('click', function () {
+          var p = PRODUCTS[current];
+          if (p && p.hasSize && !sizeSelect.value) {
+            if (detailError) { detailError.textContent = 'Please choose a size before continuing.'; detailError.hidden = false; }
+            if (sizeSelect) sizeSelect.focus();
+            return;
+          }
+          if (colourField && !colourField.hidden && !colourSelect.value) {
+            if (detailError) { detailError.textContent = 'Please choose a colour before continuing.'; detailError.hidden = false; }
+            if (colourSelect) colourSelect.focus();
+            return;
+          }
+          if (detailError) detailError.hidden = true;
+          showStep(2);
+        });
         document.getElementById('detailBackStep').addEventListener('click', function () { showStep(1); });
         document.addEventListener('keydown', function (event) {
           if (event.key === 'Escape' && !overlay.hidden) closeDetail();
@@ -1106,14 +1280,22 @@
           if (!getValue('deliveryAddress1')) missing.push('address line 1');
           if (!getValue('deliveryCity')) missing.push('town / city');
           if (!getValue('deliveryPostcode')) missing.push('postcode');
+          if (!getValue('deliveryEmail')) missing.push('email address');
           if (missing.length) {
             if (errorEl) {
-              errorEl.textContent = 'Please fill in your ' + missing.join(', ') + ' before paying.';
+              errorEl.textContent = 'Please fill in your ' + missing.join(', ') + ' before continuing.';
               errorEl.hidden = false;
             }
-            var firstIds = { 'full name': 'deliveryName', 'address line 1': 'deliveryAddress1', 'town / city': 'deliveryCity', 'postcode': 'deliveryPostcode' };
+            var firstIds = { 'full name': 'deliveryName', 'address line 1': 'deliveryAddress1', 'town / city': 'deliveryCity', 'postcode': 'deliveryPostcode', 'email address': 'deliveryEmail' };
             var firstEl = document.getElementById(firstIds[missing[0]]);
             if (firstEl) firstEl.focus();
+            return;
+          }
+          var emailVal = getValue('deliveryEmail');
+          if (emailVal.indexOf('@') === -1 || emailVal.indexOf('.') === -1) {
+            if (errorEl) { errorEl.textContent = 'Please enter a valid email address.'; errorEl.hidden = false; }
+            var emailEl = document.getElementById('deliveryEmail');
+            if (emailEl) emailEl.focus();
             return;
           }
           if (errorEl) errorEl.hidden = true;
@@ -1133,29 +1315,74 @@
             if (colourSelect) colourSelect.focus();
             return;
           }
-          if (!p.stripe) {
-            if (errorEl) {
-              errorEl.textContent = 'This item’s payment link is being set up — please check back soon, or email us to order.';
-              errorEl.hidden = false;
-            }
-            return;
-          }
+          renderSummary();
+          showStep(3);
+        });
+
+        function orderEmailBody(p) {
           var addressLines = [getValue('deliveryName'), getValue('deliveryAddress1'), getValue('deliveryAddress2'), getValue('deliveryCity'), getValue('deliveryPostcode')].filter(Boolean);
           var nameLine = 'Name to print: ' + (getValue('nameInput') || '(not entered)');
-          var photoLine = photoAdded ? '\nPhoto: yes — the customer will attach the photo to this email' : '';
+          var photoLine = photoAdded ? '\nPhoto: yes \u2014 the customer will attach the photo to this email' : '';
           var sizeLine = p.hasSize ? '\nSize: ' + sizeSelect.value : '';
           var colourLine = (colourField && !colourField.hidden) ? '\nColour: ' + colourSelect.value : '';
-          var postageNote = (p.total === p.price) ? ' (postage included)' : ' + £2.99 UK postage';
-          var bodyText = 'New Hanzala Gifts order\n\nProduct: ' + p.title + ' - ' + p.price + postageNote + sizeLine + colourLine + '\n' + nameLine + photoLine + '\n\nDelivery address:\n' + addressLines.join('\n') + '\n\nPhone: ' + (getValue('deliveryPhone') || '(not given)');
+          var postageNote = (postageFor(p) > 0) ? ' + \u00a32.99 UK postage' : '';
+          return 'New Hanzala Gifts order\n\nProduct: ' + p.title + ' - ' + p.price + postageNote + sizeLine + colourLine + '\nQuantity: ' + orderQty() + '\nTotal: ' + money(orderTotal(p)) + '\n' + nameLine + photoLine + '\n\nDelivery address:\n' + addressLines.join('\n') + '\n\nPhone: ' + (getValue('deliveryPhone') || '(not given)') + '\nEmail: ' + getValue('deliveryEmail');
+        }
+
+        function sendOrderEmail(p) {
+          var mailLink = document.createElement('a');
+          mailLink.href = 'mailto:munayemkhan.bd@gmail.com?subject=' + encodeURIComponent('New Hanzala Gifts order') + '&body=' + encodeURIComponent(orderEmailBody(p));
+          document.body.appendChild(mailLink);
+          mailLink.click();
+          document.body.removeChild(mailLink);
+        }
+
+        function renderSummary() {
+          var p = PRODUCTS[current];
+          if (!p) return;
+          var summary = document.getElementById('orderSummary');
+          var rows = [];
+          function row(label, value) { rows.push('<div class="sum-row"><span>' + label + '</span><span>' + esc(value) + '</span></div>'); }
+          row('Product', p.title);
+          if (getValue('nameInput')) row('Name to print', getValue('nameInput'));
+          if (p.hasSize) row('Size', sizeSelect.value);
+          if (colourField && !colourField.hidden) row('Colour', colourSelect.value);
+          if (photoAdded) row('Photo', 'Yes \u2014 to be attached by email');
+          row('Quantity', String(orderQty()));
+          row('Price each', p.price);
+          row('Postage', postageFor(p) > 0 ? '\u00a32.99' : '\u2014');
+          rows.push('<div class="sum-row total"><span>Total</span><span>' + esc(money(orderTotal(p))) + '</span></div>');
+          if (summary) summary.innerHTML = rows.join('');
+          var hasStripe = !!p.stripe;
+          var stripeWrap = document.getElementById('payStripeWrap');
+          var setupWrap = document.getElementById('paySetupWrap');
+          var payBtn = document.getElementById('detailPayStripe');
+          var emailBtn = document.getElementById('detailEmailOrder');
+          var qtyNote = document.getElementById('qtyNote');
+          if (stripeWrap) stripeWrap.hidden = !hasStripe;
+          if (setupWrap) setupWrap.hidden = hasStripe;
+          if (payBtn) payBtn.hidden = !hasStripe;
+          if (emailBtn) emailBtn.hidden = hasStripe;
+          if (qtyNote) qtyNote.hidden = !(hasStripe && orderQty() > 1);
+          updateTotals();
+        }
+
+        document.getElementById('detailPayStripe').addEventListener('click', function () {
+          var p = PRODUCTS[current];
+          if (!p || !p.stripe) return;
           window.open(p.stripe, '_blank');
-          setTimeout(function () {
-            var mailLink = document.createElement('a');
-            mailLink.href = 'mailto:munayemkhan.bd@gmail.com?subject=' + encodeURIComponent('New Hanzala Gifts order') + '&body=' + encodeURIComponent(bodyText);
-            document.body.appendChild(mailLink);
-            mailLink.click();
-            document.body.removeChild(mailLink);
-          }, 350);
+          setTimeout(function () { sendOrderEmail(p); }, 350);
         });
+
+        document.getElementById('detailEmailOrder').addEventListener('click', function () {
+          var p = PRODUCTS[current];
+          if (!p) return;
+          sendOrderEmail(p);
+        });
+
+        document.getElementById('detailBackStep2').addEventListener('click', function () { showStep(2); });
+
+        if (qtySelect) qtySelect.addEventListener('change', updateTotals);
 
         function showPage(n) {
           document.querySelectorAll('article[data-page]').forEach(function (card) {
@@ -1174,107 +1401,6 @@
         renderName();
       })();
 </script>
-  
-<div class="detail-overlay" id="productDetail" hidden role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-  <div class="detail-bar">
-    <div class="wrap">
-      <button type="button" class="btn btn-ghost btn-small" id="detailBack">&larr; Back to shop</button>
-    </div>
-  </div>
-  <div class="detail-panel">
-    <div class="detail-img" id="detailImgWrap">
-      <img id="detailImg" src="" alt="" />
-      <div class="mug-name font-script" id="mugName" style="color:#263238">Your Name<span class="sub">Hanzala Gifts</span></div>
-      <img class="mug-photo" id="mugPhoto" src="" alt="" />
-    </div>
-    <h2 id="detailTitle"></h2>
-    <p class="detail-desc" id="detailDesc"></p>
-    <div class="row"><span class="price" id="detailPrice"></span><span class="postage" id="detailPostage">+ &pound;2.99 UK postage</span></div>
-    <p class="delivery-line" id="detailDelivery"></p>
-    <div class="detail-step" id="detailStep1">
-      <div class="field">
-        <label for="nameInput">What name should we print?</label>
-        <input type="text" id="nameInput" maxlength="16" placeholder="e.g. Shahanaz" autocomplete="off" />
-        <p class="spell-echo" id="spellEcho" hidden>It will be printed exactly as typed: <strong id="spellEchoName"></strong> &middot; <span id="spellCount"></span>. Please check the spelling carefully.</p>
-      </div>
-      <div id="detailMugOptions" hidden>
-        <div class="field">
-          <label>Print colour</label>
-          <div class="swatches" role="group" aria-label="Print colour">
-                  <button type="button" class="swatch" data-color="#263238" style="background:#263238" aria-pressed="true" aria-label="Charcoal"></button>
-                  <button type="button" class="swatch" data-color="#b5502a" style="background:#b5502a" aria-pressed="false" aria-label="Terracotta"></button>
-                  <button type="button" class="swatch" data-color="#14604a" style="background:#14604a" aria-pressed="false" aria-label="Forest green"></button>
-                  <button type="button" class="swatch" data-color="#274690" style="background:#274690" aria-pressed="false" aria-label="Navy"></button>
-                  <button type="button" class="swatch" data-color="#9a6b14" style="background:#c08c1d" aria-pressed="false" aria-label="Gold"></button>
-                </div>
-        </div>
-        <div class="field">
-          <label>Lettering style</label>
-          <div class="font-opts" role="group" aria-label="Lettering style">
-                  <button type="button" class="font-opt font-script" data-font="font-script" aria-pressed="true">Handwritten</button>
-                  <button type="button" class="font-opt font-serif" data-font="font-serif" aria-pressed="false">Classic</button>
-                  <button type="button" class="font-opt font-sans" data-font="font-sans" aria-pressed="false">Bold</button>
-                </div>
-        </div>
-      </div>
-      <div class="field" id="detailPhotoField" hidden>
-        <label for="photoInput">Add a photo (optional)</label>
-        <input type="file" id="photoInput" accept="image/*" />
-        <img id="photoThumb" class="photo-thumb" hidden alt="Your photo" />
-        <p class="photo-hint" id="photoHint" hidden>Photo added. Please attach the same photo to the email that opens after you pay, so we can print it.</p>
-        <button type="button" class="btn btn-ghost btn-small" id="photoRemove" hidden>Remove photo</button>
-      </div>
-      <div class="field" id="detailSizeField" hidden>
-        <label for="detailSize">Size</label>
-        <select id="detailSize" aria-label="Size"><option value="">Choose a size</option><option>S</option><option>M</option><option>L</option><option>XL</option></select>
-      </div>
-      <div class="field" id="detailColourField" hidden>
-        <label for="detailColour">Colour</label>
-        <select id="detailColour" aria-label="Colour"><option value="">Choose a colour</option><option>Pink/White</option><option>Navy</option></select>
-      </div>
-      <div class="detail-actions">
-        <button type="button" class="btn btn-primary" id="detailContinue">Continue</button>
-      </div>
-    </div>
-    <div class="detail-step" id="detailStep2" hidden>
-      <section class="delivery-address" id="deliveryAddress" aria-labelledby="deliveryAddressHeading">
-                <h3 id="deliveryAddressHeading">Delivery address</h3>
-                <p class="delivery-hint">Enter the address you would like your gift delivered to.</p>
-                <div class="field">
-                  <label for="deliveryName">Full name (for delivery) *</label>
-                  <input type="text" id="deliveryName" name="deliveryName" autocomplete="name" required />
-                </div>
-                <div class="field">
-                  <label for="deliveryAddress1">Address line 1 *</label>
-                  <input type="text" id="deliveryAddress1" name="deliveryAddress1" autocomplete="address-line1" required />
-                </div>
-                <div class="field">
-                  <label for="deliveryAddress2">Address line 2 (optional)</label>
-                  <input type="text" id="deliveryAddress2" name="deliveryAddress2" autocomplete="address-line2" />
-                </div>
-                <div class="field">
-                  <label for="deliveryCity">Town / City *</label>
-                  <input type="text" id="deliveryCity" name="deliveryCity" autocomplete="address-level2" required />
-                </div>
-                <div class="field">
-                  <label for="deliveryPostcode">Postcode *</label>
-                  <input type="text" id="deliveryPostcode" name="deliveryPostcode" autocomplete="postal-code" required />
-                </div>
-                <div class="field">
-                  <label for="deliveryPhone">Phone (optional)</label>
-                  <input type="text" id="deliveryPhone" name="deliveryPhone" autocomplete="tel" inputmode="tel" />
-                </div>
-                <p class="address-error" id="addressError" role="alert" hidden>Please fill in your full name, address line 1, town / city and postcode before paying.</p>
-                <p class="delivery-note">Your delivery address is sent to us by email when you tap Pay — you do not need to message us separately.</p>
-              </section>
-      <div class="detail-actions">
-        <button type="button" class="btn btn-ghost" id="detailBackStep">&larr; Back</button>
-        <button type="button" class="btn btn-primary" id="detailPay">Proceed to payment &mdash; <span id="detailPayTotal"></span></button>
-      </div>
-    </div>
-    <p class="pay-note">Your name is printed exactly as typed &mdash; please double-check the spelling before you pay.</p>
-  </div>
-</div>
 
 </body>
 </html>
