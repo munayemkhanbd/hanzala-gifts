@@ -244,6 +244,22 @@
             "price": "12.99",
             "availability": "https://schema.org/InStock"
           }
+        },
+        {
+          "@type": "Product",
+          "position": 14,
+          "name": "Personalised Dog T-Shirt",
+          "description": "Your dog’s name printed on a soft raglan t-shirt — 95% cotton, 5% elastane, with a collar slit and harness slit. Available in Pink/White and Navy.",
+          "brand": {
+            "@type": "Brand",
+            "name": "Hanzala Gifts"
+          },
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "GBP",
+            "price": "24.99",
+            "availability": "https://schema.org/InStock"
+          }
         }
       ]
     }
@@ -694,6 +710,14 @@
                 <button type="button" class="btn btn-primary btn-small">£15.98</button>
               </div>
             </article>
+            <article class="card js-product" data-page="3" data-product="dogtee" tabindex="0" role="button" aria-label="View Personalised Dog T-Shirt">
+              <div class="thumb"><img src="assets/img-26.svg" alt="Small dog wearing a pink and white personalised t-shirt" loading="lazy" /></div>
+              <div class="body">
+                <h3>Personalised Dog T-Shirt</h3>
+                <div class="spacer"></div>
+                <button type="button" class="btn btn-primary btn-small">£27.98</button>
+              </div>
+            </article>
           <nav class="pagination" aria-label="Shop pages">
             <button type="button" class="page-btn active" data-page-btn="1">1</button>
             <button type="button" class="page-btn" data-page-btn="2">2</button>
@@ -895,7 +919,8 @@
           greetingcard: { title: 'Personalised Greeting Card', price: '£6.99', total: '£9.98', stripe: '', desc: 'Your name and message printed on a beautiful greeting card.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: false, hasPreview: false },
           canglass: { title: 'Personalised Can Glass', price: '£27.99', total: '£30.98', stripe: '', desc: 'Your name or your own design — flowers, photos, anything — printed on a 16oz can-shaped glass, with bamboo lid and metal straw included. For cold drinks only — not dishwasher safe.', delivery: 'Made to order · UK delivery in 17–21 business days', hasSize: false, hasPreview: false, hasPhoto: true },
           notebook: { title: 'Personalised Hardcover Notebook', price: '£29.99', total: '£32.98', stripe: '', desc: 'Your name or a floral design printed in the centre of the front cover of a smart hardcover notebook — 80 lined pages, elastic closure and ribbon marker.', delivery: 'Made to order · UK delivery in 10–16 business days', hasSize: false, hasPreview: false },
-          coaster: { title: 'Personalised Cork-Back Coaster', price: '£12.99', total: '£15.98', stripe: '', desc: 'Your flower design, photo or name printed on a glossy cork-back coaster — keeps tables safe from marks. Sold singly.', delivery: 'Made to order · UK delivery in 4–7 business days', hasSize: false, hasPreview: false }
+          coaster: { title: 'Personalised Cork-Back Coaster', price: '£12.99', total: '£15.98', stripe: '', desc: 'Your flower design, photo or name printed on a glossy cork-back coaster — keeps tables safe from marks. Sold singly.', delivery: 'Made to order · UK delivery in 4–7 business days', hasSize: false, hasPreview: false },
+          dogtee: { title: 'Personalised Dog T-Shirt', price: '£24.99', total: '£27.98', stripe: '', desc: 'Your dog’s name printed on a soft raglan t-shirt — 95% cotton, 5% elastane, with a collar slit and harness slit. Available in Pink/White and Navy.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: true, hasPreview: false }
         };
 
         var overlay = document.getElementById('productDetail');
@@ -912,6 +937,8 @@
         var mugOptions = document.getElementById('detailMugOptions');
         var sizeField = document.getElementById('detailSizeField');
         var sizeSelect = document.getElementById('detailSize');
+        var colourField = document.getElementById('detailColourField');
+        var colourSelect = document.getElementById('detailColour');
         var input = document.getElementById('nameInput');
         var mugName = document.getElementById('mugName');
         var spellEcho = document.getElementById('spellEcho');
@@ -1024,8 +1051,10 @@
           mugOptions.hidden = !p.hasPreview;
           if (photoField) photoField.hidden = !(p.hasPreview || p.hasPhoto);
           sizeField.hidden = !p.hasSize;
+          if (colourField) colourField.hidden = !(key === 'dogtee');
           if (sizeSelect) {
             if (key === 'bodysuit') { sizeSelect.innerHTML = '<option value="">Choose a size</option><option>6M</option><option>12M</option><option>18M</option><option>24M</option>'; }
+            else if (key === 'dogtee') { sizeSelect.innerHTML = '<option value="">Choose a size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option>'; }
             else { sizeSelect.innerHTML = '<option value="">Choose a size</option><option>S</option><option>M</option><option>L</option><option>XL</option>'; }
           }
           if (errorEl) errorEl.hidden = true;
@@ -1097,6 +1126,14 @@
             if (sizeSelect) sizeSelect.focus();
             return;
           }
+          if (colourField && !colourField.hidden && !colourSelect.value) {
+            if (errorEl) {
+              errorEl.textContent = 'Please choose a colour before paying.';
+              errorEl.hidden = false;
+            }
+            if (colourSelect) colourSelect.focus();
+            return;
+          }
           if (!p.stripe) {
             if (errorEl) {
               errorEl.textContent = 'This item’s payment link is being set up — please check back soon, or email us to order.';
@@ -1108,8 +1145,9 @@
           var nameLine = 'Name to print: ' + (getValue('nameInput') || '(not entered)');
           var photoLine = photoAdded ? '\nPhoto: yes — the customer will attach the photo to this email' : '';
           var sizeLine = p.hasSize ? '\nSize: ' + sizeSelect.value : '';
+          var colourLine = (colourField && !colourField.hidden) ? '\nColour: ' + colourSelect.value : '';
           var postageNote = (p.total === p.price) ? ' (postage included)' : ' + £2.99 UK postage';
-          var bodyText = 'New Hanzala Gifts order\n\nProduct: ' + p.title + ' - ' + p.price + postageNote + sizeLine + '\n' + nameLine + photoLine + '\n\nDelivery address:\n' + addressLines.join('\n') + '\n\nPhone: ' + (getValue('deliveryPhone') || '(not given)');
+          var bodyText = 'New Hanzala Gifts order\n\nProduct: ' + p.title + ' - ' + p.price + postageNote + sizeLine + colourLine + '\n' + nameLine + photoLine + '\n\nDelivery address:\n' + addressLines.join('\n') + '\n\nPhone: ' + (getValue('deliveryPhone') || '(not given)');
           window.open(p.stripe, '_blank');
           setTimeout(function () {
             var mailLink = document.createElement('a');
@@ -1190,6 +1228,10 @@
       <div class="field" id="detailSizeField" hidden>
         <label for="detailSize">Size</label>
         <select id="detailSize" aria-label="Size"><option value="">Choose a size</option><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+      </div>
+      <div class="field" id="detailColourField" hidden>
+        <label for="detailColour">Colour</label>
+        <select id="detailColour" aria-label="Colour"><option value="">Choose a colour</option><option>Pink/White</option><option>Navy</option></select>
       </div>
       <div class="detail-actions">
         <button type="button" class="btn btn-primary" id="detailContinue">Continue</button>
