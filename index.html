@@ -260,6 +260,22 @@
             "price": "24.99",
             "availability": "https://schema.org/InStock"
           }
+        },
+        {
+          "@type": "Product",
+          "position": 15,
+          "name": "Complete Gift Set — Personalised Mug & Greeting Card",
+          "description": "A personalised mug and a personalised A5 greeting card with the same name or photo. Bought separately the card (£8.99) and mug (£14.99) cost £23.98 — the set is £21.99, so you save £1.99.",
+          "brand": {
+            "@type": "Brand",
+            "name": "Hanzala Gifts"
+          },
+          "offers": {
+            "@type": "Offer",
+            "priceCurrency": "GBP",
+            "price": "21.99",
+            "availability": "https://schema.org/InStock"
+          }
         }
       ]
     }
@@ -724,6 +740,14 @@
                 <button type="button" class="btn btn-primary btn-small">£27.98</button>
               </div>
             </article>
+            <article class="card js-product" data-page="3" data-product="giftset" tabindex="0" role="button" aria-label="View Complete Gift Set — Mug and Greeting Card">
+              <div class="thumb"><img src="assets/img-02.jpg" alt="Personalised mug and greeting card gift set" loading="lazy" /></div>
+              <div class="body">
+                <h3>Complete Gift Set — Mug &amp; Card</h3>
+                <div class="spacer"></div>
+                <button type="button" class="btn btn-primary btn-small">£24.98</button>
+              </div>
+            </article>
           <nav class="pagination" aria-label="Shop pages">
             <button type="button" class="page-btn active" data-page-btn="1">1</button>
             <button type="button" class="page-btn" data-page-btn="2">2</button>
@@ -789,6 +813,36 @@
             </article>
           </div>
         
+        </div>
+      </section>
+
+      <!-- Gifts under £10 -->
+      <section id="under-10">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Gifts under £10</h2>
+            <p>Most people spend around £10 on a gift — start with a card, then make it complete.</p>
+          </div>
+          <div class="grid">
+            <article class="card js-product" data-product="greetingcard" tabindex="0" role="button" aria-label="View Personalised Greeting Card">
+              <div class="thumb"><img src="assets/img-08.jpg" alt="Personalised greeting card" loading="lazy" /></div>
+              <div class="body">
+                <h3>Personalised Greeting Card</h3>
+                <p>A5 folded card on thick 350gsm card, with envelope included. Your photo, name and message printed on the front and inside.</p>
+                <div class="spacer"></div>
+                <button type="button" class="btn btn-primary btn-small">£8.99 + £2.99 postage</button>
+              </div>
+            </article>
+            <article class="card js-product" data-product="giftset" tabindex="0" role="button" aria-label="View Complete Gift Set — Mug and Greeting Card">
+              <div class="thumb"><img src="assets/img-02.jpg" alt="Personalised mug and greeting card gift set" loading="lazy" /></div>
+              <div class="body">
+                <h3>Complete Gift Set — Mug &amp; Card</h3>
+                <p>The card and a personalised mug with the same name or photo. Bought separately £23.98 — the set is £21.99, so you save £1.99.</p>
+                <div class="spacer"></div>
+                <button type="button" class="btn btn-primary btn-small">£21.99 + £2.99 postage</button>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -1056,7 +1110,8 @@
           canglass: { title: 'Personalised Can Glass', price: '£27.99', total: '£30.98', stripe: '', desc: 'Your name or your own design — flowers, photos, anything — printed on a 16oz can-shaped glass, with bamboo lid and metal straw included. For cold drinks only — not dishwasher safe.', delivery: 'Made to order · UK delivery in 17–21 business days', hasSize: false, hasPreview: false, hasPhoto: true },
           notebook: { title: 'Personalised Hardcover Notebook', price: '£29.99', total: '£32.98', stripe: '', desc: 'Your name or a floral design printed in the centre of the front cover of a smart hardcover notebook — 80 lined pages, elastic closure and ribbon marker.', delivery: 'Made to order · UK delivery in 10–16 business days', hasSize: false, hasPreview: false },
           coaster: { title: 'Personalised Cork-Back Coaster', price: '£12.99', total: '£15.98', stripe: '', desc: 'Your flower design, photo or name printed on a glossy cork-back coaster — keeps tables safe from marks. Sold singly.', delivery: 'Made to order · UK delivery in 4–7 business days', hasSize: false, hasPreview: false },
-          dogtee: { title: 'Personalised Dog T-Shirt', price: '£24.99', total: '£27.98', stripe: '', desc: 'Your dog’s name printed on a soft raglan t-shirt — 95% cotton, 5% elastane, with a collar slit and harness slit. Available in Pink/White and Navy.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: true, hasPreview: false }
+          dogtee: { title: 'Personalised Dog T-Shirt', price: '£24.99', total: '£27.98', stripe: '', desc: 'Your dog’s name printed on a soft raglan t-shirt — 95% cotton, 5% elastane, with a collar slit and harness slit. Available in Pink/White and Navy.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: true, hasPreview: false },
+          giftset: { title: 'Complete Gift Set — Mug & Greeting Card', price: '£21.99', total: '£24.98', stripe: '', desc: 'A personalised mug and a personalised A5 greeting card with the same name or photo — a complete gift, ready to give. Bought separately the card (£8.99) and mug (£14.99) cost £23.98, so the set saves you £1.99.', delivery: 'Made to order · UK delivery in 5–10 business days', hasSize: false, hasPreview: false, hasPhoto: true }
         };
 
         var overlay = document.getElementById('productDetail');
