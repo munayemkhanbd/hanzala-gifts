@@ -542,6 +542,8 @@
       .detail-img.has-preview .mug-name { display: block; }
       .detail-img .mug-photo { display: none; position: absolute; left: 41%; top: 31%; transform: translate(-50%, -50%) rotate(-1deg); width: 44%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; pointer-events: none; }
       .detail-img.has-preview .mug-photo.on { display: block; }
+      .detail-img.has-photo .mug-photo.on { display: block; }
+      .detail-img.photo-centre .mug-photo { left: 50%; top: 50%; width: 60%; }
       .field input[type="file"] { width: 100%; padding: 10px 0; font: inherit; color: var(--ink); }
       .photo-hint { margin: 8px 0 0; font-size: .92rem; color: var(--ink-soft); }
       .photo-thumb { display: block; max-width: 180px; margin-top: 10px; border-radius: 10px; border: 1px solid var(--line); }
@@ -1013,7 +1015,7 @@
         <label for="photoInput">Add a photo (optional)</label>
         <input type="file" id="photoInput" accept="image/*" />
         <img id="photoThumb" class="photo-thumb" hidden alt="Your photo" />
-        <p class="photo-hint" id="photoHint" hidden>Photo added. Please attach the same photo to the email that opens after you pay, so we can print it.</p>
+        <p class="photo-hint" id="photoHint" hidden>Photo added. It will be sent to us with your order — you don't need to do anything else.</p>
         <button type="button" class="btn btn-ghost btn-small" id="photoRemove" hidden>Remove photo</button>
       </div>
       <div class="field" id="detailSizeField" hidden>
@@ -1066,7 +1068,7 @@
                   <input type="text" id="deliveryPhone" name="deliveryPhone" autocomplete="tel" inputmode="tel" />
                 </div>
                 <p class="address-error" id="addressError" role="alert" hidden>Please fill in your full name, address line 1, town / city and postcode before paying.</p>
-                <p class="delivery-note">Your delivery address is sent to us by email when you tap Pay — you do not need to message us separately.</p>
+                <p class="delivery-note">Your order details and photo are sent to us when you tap Pay — you do not need to message us separately.</p>
               </section>
       <div class="detail-actions">
         <button type="button" class="btn btn-ghost" id="detailBackStep">&larr; Back</button>
@@ -1077,6 +1079,7 @@
       <h3>Review &amp; pay</h3>
       <p class="delivery-hint">Check your order below, then pay securely.</p>
       <div class="order-summary" id="orderSummary" aria-live="polite"></div>
+      <p class="delivery-note" id="orderSentNote" hidden></p>
       <div id="payStripeWrap" hidden>
         <p class="delivery-hint">Pay securely with Stripe &mdash; card, Apple Pay or Google Pay.</p>
         <p class="delivery-note" id="qtyNote" hidden>You ordered more than one &mdash; the Stripe link below pays for one item. After you order, we will email you a link for the rest.</p>
@@ -1098,19 +1101,19 @@
       (function () {
         var PRODUCTS = {
           mug: { title: 'Personalised Ceramic Mug', price: '£14.99', total: '£14.99', stripe: 'https://buy.stripe.com/fZuaEXda5gOk4A1cutbwk02', desc: 'Your name or message printed on a glossy 11oz mug. Dishwasher safe.', delivery: 'UK delivery in 3–5 business days · £2.99 postage', hasSize: false, hasPreview: true },
-          teacher: { title: 'Teacher Mug', price: '£14.99', total: '£17.98', stripe: 'https://buy.stripe.com/00w3cvda569G2rTfGFbwk03', desc: '“Best Teacher Ever” design — a thank-you they’ll actually keep.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: false, hasPreview: false },
-          tee: { title: 'Personalised T-Shirt', price: '£17.99', total: '£20.99', stripe: 'https://buy.stripe.com/cNi4gzda541yd6xfGFbwk06', desc: 'Soft cotton tee with your text or artwork printed on the front.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: true, hasPreview: false },
-          hoodie: { title: 'Personalised Hoodie', price: '£30.99', total: '£33.98', stripe: 'https://buy.stripe.com/00wcN50nj8hO6I9665bwk05', desc: 'Warm pullover hoodie with a front pocket, printed your way.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: true, hasPreview: false },
-          canvas: { title: 'Photo Canvas Print', price: '£25.99', total: '£28.98', stripe: 'https://buy.stripe.com/00wdR93zveGc0jLamlbwk04', desc: 'Your favourite photo stretched on canvas, ready to hang.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: false, hasPreview: false },
+          teacher: { title: 'Teacher Mug', price: '£14.99', total: '£17.98', stripe: 'https://buy.stripe.com/00w3cvda569G2rTfGFbwk03', desc: '“Best Teacher Ever” design — a thank-you they’ll actually keep.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: false, hasPreview: false, hasPhoto: true },
+          tee: { title: 'Personalised T-Shirt', price: '£17.99', total: '£20.99', stripe: 'https://buy.stripe.com/cNi4gzda541yd6xfGFbwk06', desc: 'Soft cotton tee with your text or artwork printed on the front.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: true, hasPreview: false, hasPhoto: true },
+          hoodie: { title: 'Personalised Hoodie', price: '£30.99', total: '£33.98', stripe: 'https://buy.stripe.com/00wcN50nj8hO6I9665bwk05', desc: 'Warm pullover hoodie with a front pocket, printed your way.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: true, hasPreview: false, hasPhoto: true },
+          canvas: { title: 'Photo Canvas Print', price: '£25.99', total: '£28.98', stripe: 'https://buy.stripe.com/00wdR93zveGc0jLamlbwk04', desc: 'Your favourite photo stretched on canvas, ready to hang.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: false, hasPreview: false, hasPhoto: true },
           phonecase: { title: 'Personalised Phone Case', price: '£16.99', total: '£19.98', stripe: 'https://buy.stripe.com/00w3cvgmhgOkeaB1PPbwk07', desc: 'Your photo printed on a tough clear case — for iPhone and Samsung.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: false, hasPreview: false, hasPhoto: true },
-          wineglass: { title: 'Personalised Wine Glass', price: '£24.99', total: '£27.98', stripe: 'https://buy.stripe.com/9B64gzgmh55Cd6x2TTbwk08', desc: 'Your name or message printed on a stemless 15oz wine glass.', delivery: 'Made to order · UK delivery in 17–21 business days', hasSize: false, hasPreview: false },
-          bodysuit: { title: 'Personalised Baby Bodysuit', price: '£16.99', total: '£19.98', stripe: '', desc: 'Your baby’s name printed on a soft cotton bodysuit — a lovely gift for a new arrival.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: true, hasPreview: false },
-          tote: { title: 'Personalised Tote Bag', price: '£16.99', total: '£19.98', stripe: '', desc: 'Your name or design printed on a sturdy cotton tote with long handles.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: false, hasPreview: false },
+          wineglass: { title: 'Personalised Wine Glass', price: '£24.99', total: '£27.98', stripe: 'https://buy.stripe.com/9B64gzgmh55Cd6x2TTbwk08', desc: 'Your name or message printed on a stemless 15oz wine glass.', delivery: 'Made to order · UK delivery in 17–21 business days', hasSize: false, hasPreview: false, hasPhoto: true },
+          bodysuit: { title: 'Personalised Baby Bodysuit', price: '£16.99', total: '£19.98', stripe: '', desc: 'Your baby’s name printed on a soft cotton bodysuit — a lovely gift for a new arrival.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: true, hasPreview: false, hasPhoto: true },
+          tote: { title: 'Personalised Tote Bag', price: '£16.99', total: '£19.98', stripe: '', desc: 'Your name or design printed on a sturdy cotton tote with long handles.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: false, hasPreview: false, hasPhoto: true },
           greetingcard: { title: 'Personalised Greeting Card', price: '£8.99', total: '£11.98', stripe: '', desc: 'A5 folded greeting card (148 × 210 mm) on thick 350gsm card, with envelope included. Your photo, name and message printed on the front and inside.', delivery: 'Made to order · UK delivery in 5–10 business days', hasSize: false, hasPreview: false, hasPhoto: true },
           canglass: { title: 'Personalised Can Glass', price: '£27.99', total: '£30.98', stripe: '', desc: 'Your name or your own design — flowers, photos, anything — printed on a 16oz can-shaped glass, with bamboo lid and metal straw included. For cold drinks only — not dishwasher safe.', delivery: 'Made to order · UK delivery in 17–21 business days', hasSize: false, hasPreview: false, hasPhoto: true },
-          notebook: { title: 'Personalised Hardcover Notebook', price: '£29.99', total: '£32.98', stripe: '', desc: 'Your name or a floral design printed in the centre of the front cover of a smart hardcover notebook — 80 lined pages, elastic closure and ribbon marker.', delivery: 'Made to order · UK delivery in 10–16 business days', hasSize: false, hasPreview: false },
-          coaster: { title: 'Personalised Cork-Back Coaster', price: '£12.99', total: '£15.98', stripe: '', desc: 'Your flower design, photo or name printed on a glossy cork-back coaster — keeps tables safe from marks. Sold singly.', delivery: 'Made to order · UK delivery in 4–7 business days', hasSize: false, hasPreview: false },
-          dogtee: { title: 'Personalised Dog T-Shirt', price: '£24.99', total: '£27.98', stripe: '', desc: 'Your dog’s name printed on a soft raglan t-shirt — 95% cotton, 5% elastane, with a collar slit and harness slit. Available in Pink/White and Navy.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: true, hasPreview: false },
+          notebook: { title: 'Personalised Hardcover Notebook', price: '£29.99', total: '£32.98', stripe: '', desc: 'Your name or a floral design printed in the centre of the front cover of a smart hardcover notebook — 80 lined pages, elastic closure and ribbon marker.', delivery: 'Made to order · UK delivery in 10–16 business days', hasSize: false, hasPreview: false, hasPhoto: true },
+          coaster: { title: 'Personalised Cork-Back Coaster', price: '£12.99', total: '£15.98', stripe: '', desc: 'Your flower design, photo or name printed on a glossy cork-back coaster — keeps tables safe from marks. Sold singly.', delivery: 'Made to order · UK delivery in 4–7 business days', hasSize: false, hasPreview: false, hasPhoto: true },
+          dogtee: { title: 'Personalised Dog T-Shirt', price: '£24.99', total: '£27.98', stripe: '', desc: 'Your dog’s name printed on a soft raglan t-shirt — 95% cotton, 5% elastane, with a collar slit and harness slit. Available in Pink/White and Navy.', delivery: 'Made to order · UK delivery in 3–5 business days', hasSize: true, hasPreview: false, hasPhoto: true },
           giftset: { title: 'Complete Gift Set — Mug & Greeting Card', price: '£21.99', total: '£24.98', stripe: '', desc: 'A personalised mug and a personalised A5 greeting card with the same name or photo — a complete gift, ready to give. Bought separately the card (£8.99) and mug (£14.99) cost £23.98, so the set saves you £1.99.', delivery: 'Made to order · UK delivery in 5–10 business days', hasSize: false, hasPreview: false, hasPhoto: true }
         };
 
@@ -1163,8 +1166,12 @@
         var photoAdded = false;
 
         function renderPhoto() {
-          var show = photoAdded && current === 'mug';
+          var show = photoAdded;
           mugPhoto.classList.toggle('on', show);
+          if (detailImgWrap) {
+            detailImgWrap.classList.toggle('has-photo', show);
+            detailImgWrap.classList.toggle('photo-centre', show && current !== 'mug');
+          }
           if (photoHint) photoHint.hidden = !photoAdded;
           if (photoRemove) photoRemove.hidden = !photoAdded;
           if (photoThumb) photoThumb.hidden = !photoAdded;
@@ -1273,6 +1280,10 @@
           if (qtySelect) qtySelect.value = '1';
           updateTotals();
           renderName();
+          if (photoInput) photoInput.value = '';
+          photoAdded = false;
+          mugPhoto.removeAttribute('src');
+          if (photoThumb) photoThumb.removeAttribute('src');
           renderPhoto();
           showStep(1);
           overlay.hidden = false;
@@ -1317,6 +1328,11 @@
           if (!input.value.trim()) {
             if (detailError) { detailError.textContent = 'Please fill in your name to print before continuing.'; detailError.hidden = false; }
             if (input) input.focus();
+            return;
+          }
+          if ((current === 'canvas' || current === 'phonecase') && !photoAdded) {
+            if (detailError) { detailError.textContent = 'Please add a photo — this gift is printed from your photo.'; detailError.hidden = false; }
+            if (photoInput) photoInput.focus();
             return;
           }
           if (detailError) detailError.hidden = true;
@@ -1379,6 +1395,70 @@
           showStep(3);
         });
 
+        /* Photo + order details are sent to the shop by FormSubmit (free, no
+           backend needed). The photo travels as an email attachment with the
+           order, so the shop owner receives both together. */
+        function preparePhotoFile() {
+          return new Promise(function (resolve) {
+            var file = photoInput && photoInput.files && photoInput.files[0];
+            if (!file) { resolve(null); return; }
+            if (file.size <= 2 * 1024 * 1024) { resolve(file); return; }
+            var url = URL.createObjectURL(file);
+            var img = new Image();
+            img.onload = function () {
+              try {
+                var max = 2000;
+                var w = img.naturalWidth, h = img.naturalHeight;
+                if (w <= max && h <= max) { URL.revokeObjectURL(url); resolve(file); return; }
+                var scale = Math.min(max / w, max / h);
+                var canvas = document.createElement('canvas');
+                canvas.width = Math.round(w * scale);
+                canvas.height = Math.round(h * scale);
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                URL.revokeObjectURL(url);
+                canvas.toBlob(function (blob) {
+                  resolve(blob ? new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' }) : file);
+                }, 'image/jpeg', 0.88);
+              } catch (e) { URL.revokeObjectURL(url); resolve(file); }
+            };
+            img.onerror = function () { URL.revokeObjectURL(url); resolve(file); };
+            img.src = url;
+          });
+        }
+
+        function submitOrderForm(p) {
+          var fd = new FormData();
+          fd.append('_subject', 'New Hanzala Gifts order — ' + p.title);
+          fd.append('_template', 'table');
+          fd.append('_captcha', 'false');
+          fd.append('_replyto', getValue('deliveryEmail'));
+          fd.append('email', getValue('deliveryEmail'));
+          fd.append('Product', p.title + ' — ' + p.price + (postageFor(p) > 0 ? ' + £2.99 UK postage' : ''));
+          fd.append('Name to print', getValue('nameInput') || '(not entered)');
+          if (p.hasSize) fd.append('Size', sizeSelect.value);
+          if (colourField && !colourField.hidden) fd.append('Colour', colourSelect.value);
+          fd.append('Quantity', String(orderQty()));
+          fd.append('Total', money(orderTotal(p)));
+          fd.append('Delivery name', getValue('deliveryName'));
+          fd.append('Delivery address', [getValue('deliveryAddress1'), getValue('deliveryAddress2'), getValue('deliveryCity'), getValue('deliveryPostcode')].filter(Boolean).join(', '));
+          fd.append('Phone', getValue('deliveryPhone') || '(not given)');
+          fd.append('Photo attached', photoAdded ? 'Yes' : 'No');
+          return preparePhotoFile().then(function (file) {
+            if (file) fd.append('photo', file, file.name || 'photo.jpg');
+            var controller = new AbortController();
+            var timer = setTimeout(function () { controller.abort(); }, 20000);
+            return fetch('https://formsubmit.co/ajax/munayemkhan.bd@gmail.com', { method: 'POST', body: fd, signal: controller.signal })
+              .then(function (res) { clearTimeout(timer); return res.json().catch(function () { return {}; }); })
+              .then(function (data) { return !!(data && (data.success === 'true' || data.success === true)); })
+              .catch(function () { clearTimeout(timer); return false; });
+          }).catch(function () { return false; });
+        }
+
+        function showOrderSentNote(text) {
+          var note = document.getElementById('orderSentNote');
+          if (note) { note.textContent = text; note.hidden = false; }
+        }
+
         function orderEmailBody(p) {
           var addressLines = [getValue('deliveryName'), getValue('deliveryAddress1'), getValue('deliveryAddress2'), getValue('deliveryCity'), getValue('deliveryPostcode')].filter(Boolean);
           var nameLine = 'Name to print: ' + (getValue('nameInput') || '(not entered)');
@@ -1400,6 +1480,8 @@
         function renderSummary() {
           var p = PRODUCTS[current];
           if (!p) return;
+          var sentNote = document.getElementById('orderSentNote');
+          if (sentNote) sentNote.hidden = true;
           var summary = document.getElementById('orderSummary');
           var rows = [];
           function row(label, value) { rows.push('<div class="sum-row"><span>' + label + '</span><span>' + esc(value) + '</span></div>'); }
@@ -1407,7 +1489,7 @@
           if (getValue('nameInput')) row('Name to print', getValue('nameInput'));
           if (p.hasSize) row('Size', sizeSelect.value);
           if (colourField && !colourField.hidden) row('Colour', colourSelect.value);
-          if (photoAdded) row('Photo', 'Yes \u2014 to be attached by email');
+          if (photoAdded) row('Photo', 'Yes — sent with your order');
           row('Quantity', String(orderQty()));
           row('Price each', p.price);
           row('Postage', postageFor(p) > 0 ? '\u00a32.99' : '\u2014');
@@ -1430,14 +1512,42 @@
         document.getElementById('detailPayStripe').addEventListener('click', function () {
           var p = PRODUCTS[current];
           if (!p || !p.stripe) return;
+          var btn = this;
+          btn.disabled = true;
+          btn.textContent = 'Sending your order…';
+          /* Open Stripe straight away (inside the tap, so the browser allows
+             the new tab), then send the order details + photo in the
+             background. If sending fails, fall back to the email order so
+             the details still reach the shop. */
           window.open(p.stripe, '_blank');
-          setTimeout(function () { sendOrderEmail(p); }, 350);
+          submitOrderForm(p).then(function (sent) {
+            btn.disabled = false;
+            btn.innerHTML = 'Pay securely &mdash; <span id="detailPayStripeTotal"></span>';
+            updateTotals();
+            if (sent) {
+              showOrderSentNote('✓ Your order details' + (photoAdded ? ' and photo' : '') + ' have been sent to us. Please finish paying in the Stripe tab that just opened.');
+            } else {
+              sendOrderEmail(p);
+            }
+          });
         });
 
         document.getElementById('detailEmailOrder').addEventListener('click', function () {
           var p = PRODUCTS[current];
           if (!p) return;
-          sendOrderEmail(p);
+          var btn = this;
+          btn.disabled = true;
+          btn.textContent = 'Sending your order…';
+          submitOrderForm(p).then(function (sent) {
+            if (sent) {
+              btn.hidden = true;
+              showOrderSentNote('✓ Thank you — your order' + (photoAdded ? ' and photo' : '') + ' have been sent to us. We will email you a payment link shortly.');
+            } else {
+              btn.disabled = false;
+              btn.textContent = 'Email us to order';
+              sendOrderEmail(p);
+            }
+          });
         });
 
         document.getElementById('detailBackStep2').addEventListener('click', function () { showStep(2); });
