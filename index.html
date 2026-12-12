@@ -353,6 +353,20 @@
       .btn-ghost:hover { border-color: var(--ink); }
       .btn-small { padding: 10px 18px; min-height: 44px; font-size: .95rem; }
 
+      /* ---------- Gift guide buttons (top) ---------- */
+      .guide-buttons { padding: 18px 0 4px; }
+      .guide-buttons .wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+      .guide-buttons .guide-label { font-weight: 700; color: var(--ink-soft); font-size: .95rem; }
+      .guide-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 10px 20px; border-radius: 999px; min-height: 44px;
+        background: var(--accent-soft); color: var(--accent);
+        border: 1.5px solid var(--accent); font-weight: 700; font-size: .95rem;
+        text-decoration: none; transition: background .15s ease, color .15s ease, transform .15s ease;
+      }
+      .guide-btn:hover { background: var(--accent); color: var(--accent-ink); }
+      .guide-btn:active { transform: scale(.98); }
+
       /* ---------- Hero ---------- */
       .hero { padding: 56px 0 56px; }
       .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; }
@@ -585,6 +599,18 @@
     </header>
 
     <main>
+      <!-- Gift guide buttons -->
+      <nav class="guide-buttons" aria-label="Gift guides">
+        <div class="wrap">
+          <span class="guide-label">Gift guides:</span>
+          <a class="guide-btn" href="birthday-gifts.html">Birthday Gifts</a>
+          <a class="guide-btn" href="gifts-for-mum.html">Gifts for Mum</a>
+          <a class="guide-btn" href="christmas-gifts.html">Christmas Gifts</a>
+          <a class="guide-btn" href="personalised-gifts-solihull.html">Personalised Gifts Solihull</a>
+          <a class="guide-btn" href="teacher-gifts.html">Teacher Gifts</a>
+        </div>
+      </nav>
+
       <!-- Hero -->
       <section class="hero">
         <div class="wrap hero-grid">
