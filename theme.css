@@ -1,0 +1,140 @@
+/* Hanzala Gifts — dark theme (approved preview design, applied live).
+   General principles only: near-black background, dark olive panels,
+   acid-lime accent, large bold white headlines, pill buttons, rounded cards.
+   Layout, prices, links and order flow are unchanged. */
+:root {
+  --bg: #050505;
+  --surface: #101208;
+  --ink: #ffffff;
+  --ink-soft: #a7adb8;
+  --line: #2a3018;
+  --accent: #c8ff00;
+  --accent-ink: #0a0c05;
+  --accent-soft: #1d2a06;
+  --price: #ffffff;
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  --radius: 22px;
+  color-scheme: dark;
+}
+body {
+  background:
+    radial-gradient(1100px 520px at 85% -120px, rgba(59, 75, 8, 0.55), transparent 62%),
+    radial-gradient(900px 480px at -10% 22%, rgba(29, 42, 6, 0.5), transparent 60%),
+    var(--bg);
+  color: var(--ink);
+}
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* Header */
+.site-header { background: rgba(5, 5, 5, 0.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.brand { font-family: "Public Sans", system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.brand em { color: var(--accent); }
+.site-nav a { color: #e8ebdf; }
+.site-nav a:hover { color: var(--accent); }
+
+/* Buttons: pill, lime with black text; ghost outlined */
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: #dcff57; }
+.btn-ghost { color: #fff; border-color: #4a5426; background: rgba(16, 18, 8, 0.6); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.guide-btn { background: rgba(16, 18, 8, 0.75); color: #e8ebdf; border-color: #39431c; }
+.guide-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.guide-buttons .guide-label { color: var(--ink-soft); }
+
+/* Hero: large bold white headline, lime highlight */
+.hero { padding-top: 64px; }
+.eyebrow { color: var(--accent); }
+.hero h1, .section-head h2, .detail-panel h2, .quote-text blockquote,
+.tile h3, .promise-card h3, .step .num {
+  font-family: "Public Sans", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.3rem); line-height: 1.02; }
+.hero h1 em, .section-head h2 em { font-style: normal; color: var(--accent); }
+.hero p, .section-head p { color: var(--ink-soft); }
+.hero-img, .quote-img { border-radius: 26px; border: 1px solid var(--line); }
+
+/* Trust strip + Christmas note */
+.trust-strip { border-color: var(--line); background: rgba(13, 15, 11, 0.72); }
+.trust-item + .trust-item { border-left-color: var(--line); }
+.trust-item .tick { background: var(--accent); color: var(--accent-ink); font-weight: 800; }
+.trust-item span { color: var(--ink-soft); }
+.xmas-note { background: linear-gradient(120deg, #1d2a06, #101208); border: 1px solid #39431c; color: #e8ebdf; }
+.xmas-note strong { color: var(--accent); }
+
+/* Cards: rounded dark panels, two by two everywhere */
+.grid { grid-template-columns: repeat(2, 1fr); }
+.card, .tile, .set-item, .promise-card, .preview-card, .reviews-note {
+  background: linear-gradient(165deg, #14170f, #0d0f0b);
+  border: 1px solid var(--line);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.card { border-radius: 24px; }
+.card .thumb, .tile, .set-item { background: #0d0f0b; }
+.card h3, .tile h3 { color: #fff; }
+.card p, .tile p, .promise-card p, .maker-text, .set-note { color: var(--ink-soft); }
+.card .gift-line, .tile .tile-link, .step .num { color: var(--accent); }
+.card .price, .price-big, .detail-panel .price { color: #fff; }
+.card .postage, .postage, .detail-panel .postage, .detail-panel .delivery-line { color: var(--ink-soft); }
+.card select, .detail-step select {
+  background: #0d0f0b; color: #fff; border-color: #39431c;
+}
+.page-btn { background: #101208; color: #fff; border-color: #39431c; }
+.page-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.step { border-top-color: var(--accent); }
+.step p { color: var(--ink-soft); }
+.set-item span { color: #fff; }
+.quote-text .note-by, .reviews-note { color: var(--ink-soft); }
+.reviews-note { border-color: #39431c; }
+.reviews-note b { color: #fff; }
+
+/* Preview / forms / detail overlay */
+.preview-card { border-radius: 26px; }
+.mug-stage, .detail-img { background: #0d0f0b; }
+.preview-controls h3, .delivery-address h3 { color: #fff; }
+.field label { color: #e8ebdf; }
+.field input[type="text"], .field input[type="email"], .field input[type="tel"],
+.field textarea, .delivery-address input, .delivery-address textarea, .delivery-address select {
+  background: #0d0f0b; color: #fff; border: 1.5px solid #39431c; border-radius: 12px;
+}
+.field input[type="text"]:focus { outline-color: var(--accent); }
+.field input[type="file"] { color: #e8ebdf; }
+.swatch { border-color: #39431c; }
+.swatch[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px #050505, 0 0 0 4px var(--accent); }
+.font-opt { color: #fff; border-color: #39431c; }
+.font-opt[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: #fff; }
+.pay-note, .spell-echo, .photo-hint, .delivery-note, .delivery-address .delivery-hint { color: var(--ink-soft); }
+.pay-note strong, .spell-echo strong { color: #fff; }
+.delivery-address { background: #0d0f0b; border-color: var(--line); }
+.address-error { color: #ff8a7a; }
+.detail-overlay { background: #050505; color: #fff; }
+.detail-bar { background: rgba(5, 5, 5, 0.92); border-bottom-color: var(--line); }
+.detail-img { border-color: var(--line); border-radius: 24px; }
+.detail-panel .detail-desc { color: var(--ink-soft); }
+.step-label { color: var(--accent); }
+.order-summary { border-color: var(--line); background: #0d0f0b; }
+.order-summary .sum-row span:first-child { color: var(--ink-soft); }
+.order-summary .sum-row.total { border-top-color: var(--line); }
+.order-summary .sum-row.total span:first-child { color: #fff; }
+.photo-thumb { border-color: var(--line); }
+.card.js-product:focus-visible { outline-color: var(--accent); }
+
+/* FAQ + footer */
+.faq details { border-top-color: var(--line); }
+.faq details:last-of-type { border-bottom-color: var(--line); }
+.faq summary { color: #fff; }
+.faq details p { color: var(--ink-soft); }
+footer { background: #080906; border-top-color: var(--line); color: var(--ink-soft); }
+footer strong { color: #fff; }
+footer a, main a { color: var(--accent); }
+.btn, .guide-btn, .brand, .site-nav a, .tile, .set-item { text-decoration: none; }
+.btn-primary, .guide-btn:hover { color: var(--accent-ink); }
+
+@media (max-width: 560px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card .body { padding: 14px 14px 16px; }
+  .hero { padding-top: 40px; }
+}
