@@ -1,0 +1,68 @@
+# Hanzala Gifts
+
+> Hanzala Gifts is a small UK online gift shop selling personalised gifts made to order in the UK. Customers add a name, photo or message, pay securely by card through Stripe, and the gift is printed to order and posted anywhere in the UK. Website: https://hanzala-gifts.vercel.app/
+
+Last updated: 16 December 2026.
+
+## Key facts
+
+- Shop: Hanzala Gifts, a small UK gift shop based in Solihull, serving Solihull, Birmingham and customers across the United Kingdom by post.
+- Products: 15 personalised products, all made to order in the UK.
+- Personalisation: add a name, photo or message; a preview on the website shows how the name will look.
+- Payment: secure card payment through Stripe at checkout.
+- Delivery: UK delivery in 3–5 business days. UK postage is £2.99 on top of the product price unless a product page states otherwise.
+- Telephone: 07903 688285.
+- Returns: because gifts are personalised and made to order, change-of-mind returns are not accepted; faulty or damaged items will be put right.
+
+## Products and prices
+
+Prices below are the product prices shown on the website, before £2.99 UK postage.
+
+- Personalised Ceramic Mug — £14.99. Glossy 11oz mug, dishwasher safe.
+- Teacher Mug — £14.99.
+- Personalised T-Shirt — £17.99.
+- Personalised Hoodie — £30.99.
+- Photo Canvas Print — £25.99.
+- Personalised Phone Case — £16.99.
+- Personalised Wine Glass — £24.99.
+- Personalised Baby Bodysuit — £16.99.
+- Personalised Tote Bag — £16.99.
+- Personalised Greeting Card — £8.99. A5 folded card on thick 350gsm card, envelope included.
+- Personalised Can Glass — £27.99.
+- Personalised Hardcover Notebook — £29.99.
+- Personalised Cork-Back Coaster — £12.99.
+- Personalised Dog T-Shirt — £24.99.
+- Complete Gift Set — Personalised Mug & Greeting Card — £21.99.
+
+## How ordering works
+
+1. Choose a gift on https://hanzala-gifts.vercel.app/ and type the name, or add a photo or message, to personalise it. Check the spelling carefully in the preview.
+2. Pay securely by card through Stripe and enter the delivery address during ordering. A gift can be posted straight to the person it is for by entering their name and address at checkout.
+3. The gift is printed to order in the UK and delivered in 3–5 business days anywhere in the UK.
+
+## Gift guides
+
+- Birthday gifts: https://hanzala-gifts.vercel.app/birthday-gifts.html
+- Gifts for Mum: https://hanzala-gifts.vercel.app/gifts-for-mum.html
+- Christmas gifts: https://hanzala-gifts.vercel.app/christmas-gifts.html
+- Personalised gifts in Solihull: https://hanzala-gifts.vercel.app/personalised-gifts-solihull.html
+- Teacher gifts: https://hanzala-gifts.vercel.app/teacher-gifts.html
+
+## Frequently asked questions
+
+### How long does delivery take?
+UK delivery takes 3–5 business days. Every gift is made to order, so order early if you need it for a set date, especially at Christmas.
+
+### Is the personalised mug dishwasher safe?
+Yes, the personalised ceramic mug is dishwasher safe.
+
+### Can I send a gift straight to the person it is for?
+Yes. Enter their name and address as the delivery details at Stripe checkout and the gift will be posted straight to them.
+
+### Can I return a personalised gift?
+Change-of-mind returns are not accepted because each gift is made to order with your name, photo or message. If a gift arrives faulty or damaged, Hanzala Gifts will put it right.
+
+## Links
+
+- Shop: https://hanzala-gifts.vercel.app/
+- Sitemap: https://hanzala-gifts.vercel.app/sitemap.xml
