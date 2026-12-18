@@ -2,7 +2,7 @@
 
 > Hanzala Gifts is a small UK online gift shop selling personalised gifts made to order in the UK. Customers add a name, photo or message, pay securely by card through Stripe, and the gift is printed to order and posted anywhere in the UK. Website: https://hanzala-gifts.vercel.app/
 
-Last updated: 16 December 2026.
+Last updated: 18 December 2026.
 
 ## Key facts
 
@@ -47,6 +47,20 @@ Prices below are the product prices shown on the website, before £2.99 UK posta
 - Christmas gifts: https://hanzala-gifts.vercel.app/christmas-gifts.html
 - Personalised gifts in Solihull: https://hanzala-gifts.vercel.app/personalised-gifts-solihull.html
 - Teacher gifts: https://hanzala-gifts.vercel.app/teacher-gifts.html
+- Personalised gifts in Birmingham: https://hanzala-gifts.vercel.app/personalised-gifts-birmingham.html
+- Custom photo mug UK: https://hanzala-gifts.vercel.app/custom-photo-mug-uk.html
+- Personalised mug for Dad: https://hanzala-gifts.vercel.app/personalised-mug-for-dad.html
+- Personalised mug for Mum: https://hanzala-gifts.vercel.app/personalised-mug-for-mum.html
+- Personalised teacher mug: https://hanzala-gifts.vercel.app/personalised-teacher-mug.html
+- Personalised baby gifts: https://hanzala-gifts.vercel.app/personalised-baby-gifts-uk.html
+- Anniversary personalised gifts: https://hanzala-gifts.vercel.app/anniversary-personalised-gifts-uk.html
+- Eid personalised gifts: https://hanzala-gifts.vercel.app/eid-personalised-gifts-uk.html
+- Personalised photo gifts: https://hanzala-gifts.vercel.app/personalised-photo-gifts-uk.html
+- Personalised hoodie: https://hanzala-gifts.vercel.app/personalised-hoodie-uk.html
+- Personalised t-shirt: https://hanzala-gifts.vercel.app/personalised-t-shirt-uk.html
+- Personalised phone case: https://hanzala-gifts.vercel.app/personalised-phone-case-uk.html
+- Personalised canvas print: https://hanzala-gifts.vercel.app/personalised-canvas-print-uk.html
+- Personalised gifts under £20: https://hanzala-gifts.vercel.app/gifts-under-20-pounds.html
 
 ## Frequently asked questions
 
