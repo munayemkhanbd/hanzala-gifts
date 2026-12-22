@@ -1708,7 +1708,7 @@
 
         if (qtySelect) qtySelect.addEventListener('change', updateTotals);
 
-        function showPage(n) {
+        function showPage(n, scroll) {
           document.querySelectorAll('article[data-page]').forEach(function (card) {
             card.hidden = card.getAttribute('data-page') !== String(n);
           });
@@ -1716,10 +1716,10 @@
             btn.classList.toggle('active', btn.getAttribute('data-page-btn') === String(n));
           });
           var shop = document.getElementById('shop');
-          if (shop) shop.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (scroll && shop) shop.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
         document.querySelectorAll('[data-page-btn]').forEach(function (btn) {
-          btn.addEventListener('click', function () { showPage(btn.getAttribute('data-page-btn')); });
+          btn.addEventListener('click', function () { showPage(btn.getAttribute('data-page-btn'), true); });
         });
         showPage(1);
         renderName();
