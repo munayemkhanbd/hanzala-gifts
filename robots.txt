@@ -37,4 +37,4 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
-Sitemap: https://hanzala-gifts.vercel.app/sitemap.xml
+Sitemap: https://www.hanzalagifts.com/sitemap.xml

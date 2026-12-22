@@ -1,6 +1,6 @@
 # Hanzala Gifts
 
-> Hanzala Gifts is a small UK online gift shop selling personalised gifts made to order in the UK. Customers add a name, photo or message, pay securely by card through Stripe, and the gift is printed to order and posted anywhere in the UK. Website: https://hanzala-gifts.vercel.app/
+> Hanzala Gifts is a small UK online gift shop selling personalised gifts made to order in the UK. Customers add a name, photo or message, pay securely by card through Stripe, and the gift is printed to order and posted anywhere in the UK. Website: https://www.hanzalagifts.com/
 
 Last updated: 18 December 2026.
 
@@ -36,31 +36,31 @@ Prices below are the product prices shown on the website, before £2.99 UK posta
 
 ## How ordering works
 
-1. Choose a gift on https://hanzala-gifts.vercel.app/ and type the name, or add a photo or message, to personalise it. Check the spelling carefully in the preview.
+1. Choose a gift on https://www.hanzalagifts.com/ and type the name, or add a photo or message, to personalise it. Check the spelling carefully in the preview.
 2. Pay securely by card through Stripe and enter the delivery address during ordering. A gift can be posted straight to the person it is for by entering their name and address at checkout.
 3. The gift is printed to order in the UK and delivered in 3–5 business days anywhere in the UK.
 
 ## Gift guides
 
-- Birthday gifts: https://hanzala-gifts.vercel.app/birthday-gifts.html
-- Gifts for Mum: https://hanzala-gifts.vercel.app/gifts-for-mum.html
-- Christmas gifts: https://hanzala-gifts.vercel.app/christmas-gifts.html
-- Personalised gifts in Solihull: https://hanzala-gifts.vercel.app/personalised-gifts-solihull.html
-- Teacher gifts: https://hanzala-gifts.vercel.app/teacher-gifts.html
-- Personalised gifts in Birmingham: https://hanzala-gifts.vercel.app/personalised-gifts-birmingham.html
-- Custom photo mug UK: https://hanzala-gifts.vercel.app/custom-photo-mug-uk.html
-- Personalised mug for Dad: https://hanzala-gifts.vercel.app/personalised-mug-for-dad.html
-- Personalised mug for Mum: https://hanzala-gifts.vercel.app/personalised-mug-for-mum.html
-- Personalised teacher mug: https://hanzala-gifts.vercel.app/personalised-teacher-mug.html
-- Personalised baby gifts: https://hanzala-gifts.vercel.app/personalised-baby-gifts-uk.html
-- Anniversary personalised gifts: https://hanzala-gifts.vercel.app/anniversary-personalised-gifts-uk.html
-- Eid personalised gifts: https://hanzala-gifts.vercel.app/eid-personalised-gifts-uk.html
-- Personalised photo gifts: https://hanzala-gifts.vercel.app/personalised-photo-gifts-uk.html
-- Personalised hoodie: https://hanzala-gifts.vercel.app/personalised-hoodie-uk.html
-- Personalised t-shirt: https://hanzala-gifts.vercel.app/personalised-t-shirt-uk.html
-- Personalised phone case: https://hanzala-gifts.vercel.app/personalised-phone-case-uk.html
-- Personalised canvas print: https://hanzala-gifts.vercel.app/personalised-canvas-print-uk.html
-- Personalised gifts under £20: https://hanzala-gifts.vercel.app/gifts-under-20-pounds.html
+- Birthday gifts: https://www.hanzalagifts.com/birthday-gifts.html
+- Gifts for Mum: https://www.hanzalagifts.com/gifts-for-mum.html
+- Christmas gifts: https://www.hanzalagifts.com/christmas-gifts.html
+- Personalised gifts in Solihull: https://www.hanzalagifts.com/personalised-gifts-solihull.html
+- Teacher gifts: https://www.hanzalagifts.com/teacher-gifts.html
+- Personalised gifts in Birmingham: https://www.hanzalagifts.com/personalised-gifts-birmingham.html
+- Custom photo mug UK: https://www.hanzalagifts.com/custom-photo-mug-uk.html
+- Personalised mug for Dad: https://www.hanzalagifts.com/personalised-mug-for-dad.html
+- Personalised mug for Mum: https://www.hanzalagifts.com/personalised-mug-for-mum.html
+- Personalised teacher mug: https://www.hanzalagifts.com/personalised-teacher-mug.html
+- Personalised baby gifts: https://www.hanzalagifts.com/personalised-baby-gifts-uk.html
+- Anniversary personalised gifts: https://www.hanzalagifts.com/anniversary-personalised-gifts-uk.html
+- Eid personalised gifts: https://www.hanzalagifts.com/eid-personalised-gifts-uk.html
+- Personalised photo gifts: https://www.hanzalagifts.com/personalised-photo-gifts-uk.html
+- Personalised hoodie: https://www.hanzalagifts.com/personalised-hoodie-uk.html
+- Personalised t-shirt: https://www.hanzalagifts.com/personalised-t-shirt-uk.html
+- Personalised phone case: https://www.hanzalagifts.com/personalised-phone-case-uk.html
+- Personalised canvas print: https://www.hanzalagifts.com/personalised-canvas-print-uk.html
+- Personalised gifts under £20: https://www.hanzalagifts.com/gifts-under-20-pounds.html
 
 ## Frequently asked questions
 
@@ -78,5 +78,5 @@ Change-of-mind returns are not accepted because each gift is made to order with 
 
 ## Links
 
-- Shop: https://hanzala-gifts.vercel.app/
-- Sitemap: https://hanzala-gifts.vercel.app/sitemap.xml
+- Shop: https://www.hanzalagifts.com/
+- Sitemap: https://www.hanzalagifts.com/sitemap.xml
