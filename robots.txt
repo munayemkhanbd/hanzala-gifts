@@ -37,4 +37,16 @@ Allow: /
 User-agent: Meta-ExternalAgent
 Allow: /
 
+User-agent: Applebot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
 Sitemap: https://www.hanzalagifts.com/sitemap.xml

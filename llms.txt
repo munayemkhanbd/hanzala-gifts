@@ -2,7 +2,7 @@
 
 > Hanzala Gifts is a small UK online gift shop selling personalised gifts made to order in the UK. Customers add a name, photo or message, pay securely by card through Stripe, and the gift is printed to order and posted anywhere in the UK. Website: https://www.hanzalagifts.com/
 
-Last updated: 18 December 2026.
+Last updated: 23 December 2026.
 
 ## Key facts
 
@@ -10,15 +10,15 @@ Last updated: 18 December 2026.
 - Products: 15 personalised products, all made to order in the UK.
 - Personalisation: add a name, photo or message; a preview on the website shows how the name will look.
 - Payment: secure card payment through Stripe at checkout.
-- Delivery: UK delivery in 3–5 business days. UK postage is £2.99 on top of the product price unless a product page states otherwise.
+- Delivery: most gifts are delivered in 3–5 business days in the UK; a few made-to-order items take longer (greeting card and gift set 5–10, coaster 4–7, notebook 10–16, wine glass and can glass 17–21 business days). UK postage is included in the £14.99 Personalised Ceramic Mug price; every other product is plus £2.99 UK postage.
 - Telephone: 07903 688285.
 - Returns: because gifts are personalised and made to order, change-of-mind returns are not accepted; faulty or damaged items will be put right.
 
 ## Products and prices
 
-Prices below are the product prices shown on the website, before £2.99 UK postage.
+Prices below are the product prices shown on the website. UK postage is included for the Personalised Ceramic Mug; add £2.99 UK postage for every other product.
 
-- Personalised Ceramic Mug — £14.99. Glossy 11oz mug, dishwasher safe.
+- Personalised Ceramic Mug — £14.99 including UK postage. Glossy 11oz mug, dishwasher safe.
 - Teacher Mug — £14.99.
 - Personalised T-Shirt — £17.99.
 - Personalised Hoodie — £30.99.
@@ -38,7 +38,7 @@ Prices below are the product prices shown on the website, before £2.99 UK posta
 
 1. Choose a gift on https://www.hanzalagifts.com/ and type the name, or add a photo or message, to personalise it. Check the spelling carefully in the preview.
 2. Pay securely by card through Stripe and enter the delivery address during ordering. A gift can be posted straight to the person it is for by entering their name and address at checkout.
-3. The gift is printed to order in the UK and delivered in 3–5 business days anywhere in the UK.
+3. The gift is printed to order in the UK and delivered anywhere in the UK — most gifts in 3–5 business days, a few items longer as listed above.
 
 ## Gift guides
 
@@ -65,7 +65,7 @@ Prices below are the product prices shown on the website, before £2.99 UK posta
 ## Frequently asked questions
 
 ### How long does delivery take?
-UK delivery takes 3–5 business days. Every gift is made to order, so order early if you need it for a set date, especially at Christmas.
+Most gifts are delivered in 3–5 business days in the UK; greeting card and gift set 5–10, coaster 4–7, notebook 10–16, wine glass and can glass 17–21 business days. Every gift is made to order, so order early if you need it for a set date, especially at Christmas.
 
 ### Is the personalised mug dishwasher safe?
 Yes, the personalised ceramic mug is dishwasher safe.
