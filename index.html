@@ -1657,6 +1657,10 @@
         <p class="photo-hint" id="photoHint" hidden>Photo added. It will be sent to us with your order — you don't need to do anything else.</p>
         <button type="button" class="btn btn-ghost btn-small" id="photoRemove" hidden>Remove photo</button>
       </div>
+      <div class="field" id="detailPlacementField" hidden>
+        <label for="detailPlacement">Where should your logo/photo go?</label>
+        <select id="detailPlacement" aria-label="Logo placement"><option value="">Choose placement</option><option>Left chest</option><option>Centre</option><option>Not sure — please contact me</option></select>
+      </div>
       <div class="field" id="detailSizeField" hidden>
         <label for="detailSize">Size</label>
         <select id="detailSize" aria-label="Size"><option value="">Choose a size</option><option>S</option><option>M</option><option>L</option><option>XL</option></select>
@@ -1771,6 +1775,8 @@
         var sizeSelect = document.getElementById('detailSize');
         var colourField = document.getElementById('detailColourField');
         var colourSelect = document.getElementById('detailColour');
+        var placementField = document.getElementById('detailPlacementField');
+        var placementSelect = document.getElementById('detailPlacement');
         var input = document.getElementById('nameInput');
         var mugName = document.getElementById('mugName');
         var spellEcho = document.getElementById('spellEcho');
@@ -1909,6 +1915,8 @@
           if (photoField) photoField.hidden = !(p.hasPreview || p.hasPhoto);
           sizeField.hidden = !p.hasSize;
           if (colourField) colourField.hidden = !(key === 'dogtee');
+          if (placementField) placementField.hidden = !(key === 'tee' || key === 'hoodie');
+          if (placementSelect) placementSelect.value = '';
           if (sizeSelect) {
             if (key === 'bodysuit') { sizeSelect.innerHTML = '<option value="">Choose a size</option><option>6M</option><option>12M</option><option>18M</option><option>24M</option>'; }
             else if (key === 'dogtee') { sizeSelect.innerHTML = '<option value="">Choose a size</option><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option>'; }
@@ -1962,6 +1970,11 @@
           if (colourField && !colourField.hidden && !colourSelect.value) {
             if (detailError) { detailError.textContent = 'Please choose a colour before continuing.'; detailError.hidden = false; }
             if (colourSelect) colourSelect.focus();
+            return;
+          }
+          if (placementField && !placementField.hidden && photoAdded && !placementSelect.value) {
+            if (detailError) { detailError.textContent = 'Please choose where your logo/photo should go.'; detailError.hidden = false; }
+            if (placementSelect) placementSelect.focus();
             return;
           }
           if (!input.value.trim()) {
@@ -2076,6 +2089,7 @@
           fd.append('Name to print', getValue('nameInput') || '(not entered)');
           if (p.hasSize) fd.append('Size', sizeSelect.value);
           if (colourField && !colourField.hidden) fd.append('Colour', colourSelect.value);
+          if (placementField && !placementField.hidden) fd.append('Logo placement', placementSelect.value || '(not chosen)');
           fd.append('Quantity', String(orderQty()));
           fd.append('Total', money(orderTotal(p)));
           fd.append('Delivery name', getValue('deliveryName'));
@@ -2104,8 +2118,9 @@
           var photoLine = photoAdded ? '\nPhoto: yes \u2014 the customer will attach the photo to this email' : '';
           var sizeLine = p.hasSize ? '\nSize: ' + sizeSelect.value : '';
           var colourLine = (colourField && !colourField.hidden) ? '\nColour: ' + colourSelect.value : '';
+          var placementLine = (placementField && !placementField.hidden) ? '\nLogo placement: ' + (placementSelect.value || '(not chosen)') : '';
           var postageNote = (postageFor(p) > 0) ? ' + \u00a32.99 UK postage' : '';
-          return 'New Hanzala Gifts order\n\nProduct: ' + p.title + ' - ' + p.price + postageNote + sizeLine + colourLine + '\nQuantity: ' + orderQty() + '\nTotal: ' + money(orderTotal(p)) + '\n' + nameLine + photoLine + '\n\nDelivery address:\n' + addressLines.join('\n') + '\n\nPhone: ' + (getValue('deliveryPhone') || '(not given)') + '\nEmail: ' + getValue('deliveryEmail');
+          return 'New Hanzala Gifts order\n\nProduct: ' + p.title + ' - ' + p.price + postageNote + sizeLine + colourLine + placementLine + '\nQuantity: ' + orderQty() + '\nTotal: ' + money(orderTotal(p)) + '\n' + nameLine + photoLine + '\n\nDelivery address:\n' + addressLines.join('\n') + '\n\nPhone: ' + (getValue('deliveryPhone') || '(not given)') + '\nEmail: ' + getValue('deliveryEmail');
         }
 
         function sendOrderEmail(p) {
@@ -2128,6 +2143,7 @@
           if (getValue('nameInput')) row('Name to print', getValue('nameInput'));
           if (p.hasSize) row('Size', sizeSelect.value);
           if (colourField && !colourField.hidden) row('Colour', colourSelect.value);
+          if (placementField && !placementField.hidden && placementSelect.value) row('Logo placement', placementSelect.value);
           if (photoAdded) row('Photo', 'Yes — sent with your order');
           row('Quantity', String(orderQty()));
           row('Price each', p.price);
