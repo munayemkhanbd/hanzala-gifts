@@ -1914,7 +1914,12 @@
           mugOptions.hidden = !p.hasPreview;
           if (photoField) photoField.hidden = !(p.hasPreview || p.hasPhoto);
           sizeField.hidden = !p.hasSize;
-          if (colourField) colourField.hidden = !(key === 'dogtee');
+          if (colourField) colourField.hidden = !(key === 'dogtee' || key === 'tee' || key === 'hoodie');
+          if (colourSelect) {
+            if (key === 'dogtee') { colourSelect.innerHTML = '<option value="">Choose a colour</option><option>Pink/White</option><option>Navy</option>'; }
+            else { colourSelect.innerHTML = '<option value="">Choose a colour</option><option>White</option><option>Black</option><option>Navy</option><option>Grey</option><option>Red</option>'; }
+            colourSelect.value = '';
+          }
           if (placementField) placementField.hidden = !(key === 'tee' || key === 'hoodie');
           if (placementSelect) placementSelect.value = '';
           if (sizeSelect) {
