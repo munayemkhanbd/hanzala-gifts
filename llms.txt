@@ -2,7 +2,7 @@
 
 > Hanzala Gifts is a small UK online gift shop selling personalised gifts made to order in the UK. Customers add a name, photo or message, pay securely by card through Stripe, and the gift is printed to order and posted anywhere in the UK. Website: https://www.hanzalagifts.com/
 
-Last updated: 23 December 2026.
+Last updated: 28 December 2026.
 
 ## Key facts
 
@@ -65,13 +65,13 @@ Prices below are the product prices shown on the website. UK postage is included
 ## Frequently asked questions
 
 ### How long does delivery take?
-Most gifts are delivered in 3–5 business days in the UK; greeting card and gift set 5–10, coaster 4–7, notebook 10–16, wine glass and can glass 17–21 business days. Every gift is made to order, so order early if you need it for a set date, especially at Christmas.
+Most gifts are delivered in 3–5 business days in the UK; greeting card and gift set 5–10, coaster 4–7, notebook 10–16, wine glass and can glass 17–21 business days. Every gift is made to order, so order early if you need it for a set date, especially for a birthday or set date.
 
 ### Is the personalised mug dishwasher safe?
 Yes, the personalised ceramic mug is dishwasher safe.
 
 ### Can I send a gift straight to the person it is for?
-Yes. Enter their name and address as the delivery details at Stripe checkout and the gift will be posted straight to them.
+Yes. Enter their name and address as the delivery details during ordering on the website and the gift will be posted straight to them.
 
 ### Can I return a personalised gift?
 Change-of-mind returns are not accepted because each gift is made to order with your name, photo or message. If a gift arrives faulty or damaged, Hanzala Gifts will put it right.
