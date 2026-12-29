@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Hanzala Birthday Reminder</title>
+<meta name="description" content="Add a loved one's birthday, see how many days are left, and get a personalised gift idea from Hanzala Gifts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5effa; --surface:#ffffff; --surface2:#fdf9ff; --ink:#2e1a3d; --muted:#6f5d80;
+    --line:#e6d9f0; --primary:#741f5e; --primary-ink:#ffffff; --primary-hover:#5d184c;
+    --gold:#b97d10; --gold-bg:#fdf3dc; --coral:#d94f30; --coral-bg:#fdeee9;
+    --teal:#0f766e; --teal-bg:#e0f2ef; --plum-bg:#f3e4f5;
+    --shadow:0 18px 45px rgba(74,32,99,.13); --shadow-sm:0 6px 20px rgba(74,32,99,.10);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1b1126; --surface:#291b3a; --surface2:#312142; --ink:#f7effc; --muted:#cdbddd;
+      --line:#46315e; --primary:#e58ac8; --primary-ink:#33102a; --primary-hover:#f0a8d8;
+      --gold:#f2c14e; --gold-bg:#3d2f12; --coral:#ff9a80; --coral-bg:#42231c;
+      --teal:#5eead4; --teal-bg:#123b37; --plum-bg:#3a254d;
+      --shadow:0 18px 45px rgba(0,0,0,.4); --shadow-sm:0 6px 20px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select{font:inherit}
+  button,select,input{min-height:48px}
+  a{color:var(--primary); font-weight:700}
+  :focus-visible{outline:3px solid var(--gold); outline-offset:2px; border-radius:6px}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:38px 0 8px}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:34px; align-items:center}
+  .preview-pill{
+    display:inline-flex; align-items:center; gap:8px; padding:6px 14px; border-radius:999px;
+    background:var(--gold-bg); color:var(--gold); font-weight:900; font-size:.82rem;
+    letter-spacing:.06em; text-transform:uppercase;
+  }
+  .preview-pill .dot{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+  h1{
+    font-family:"DM Serif Display",Georgia,serif; font-weight:400;
+    font-size:clamp(2.4rem,6vw,3.9rem); line-height:1.06; margin:16px 0 14px; letter-spacing:.01em;
+  }
+  h1 .accent{color:var(--primary)}
+  .lede{font-size:1.13rem; color:var(--muted); margin:0 0 22px; max-width:34em}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:9px;
+    min-height:52px; padding:12px 24px; border-radius:999px; border:2px solid transparent;
+    font-weight:900; font-size:1rem; cursor:pointer; text-decoration:none;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--primary); color:var(--primary-ink)}
+  .btn-primary:hover{background:var(--primary-hover)}
+  .btn-ghost{background:transparent; color:var(--primary); border-color:var(--primary)}
+  .btn-ghost:hover{background:var(--plum-bg)}
+  .hero-note{margin:16px 0 0; font-size:.95rem; color:var(--muted); display:flex; gap:9px; align-items:flex-start; max-width:36em}
+  .hero-note svg{flex:0 0 auto; margin-top:3px; color:var(--teal)}
+  .hero-img{border-radius:28px; overflow:hidden; box-shadow:var(--shadow); border:1px solid var(--line)}
+  .hero-img img{display:block; width:100%; height:100%; object-fit:cover; aspect-ratio:1/1}
+
+  /* ---------- main grid ---------- */
+  .main-grid{display:grid; grid-template-columns:400px 1fr; gap:26px; align-items:start; padding:34px 0 10px}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-sm)}
+  .form-card{padding:26px; position:sticky; top:18px}
+  .form-card h2, .list-head h2, .gifts h2{
+    font-family:"DM Serif Display",Georgia,serif; font-weight:400; font-size:1.75rem; margin:0 0 6px; line-height:1.15;
+  }
+  .form-sub{color:var(--muted); margin:0 0 20px; font-size:.98rem}
+  label{display:block; font-weight:900; margin:0 0 7px; font-size:.98rem}
+  .field{margin-bottom:18px}
+  .hint{font-weight:400; color:var(--muted); font-size:.88rem}
+  input[type="text"], input[type="date"], select{
+    width:100%; padding:12px 15px; border-radius:14px; border:2px solid var(--line);
+    background:var(--surface2); color:var(--ink); font-size:1.02rem;
+  }
+  input[type="text"]:focus, input[type="date"]:focus, select:focus{border-color:var(--primary); outline:none}
+  .form-card .btn-primary{width:100%}
+  .btn-cancel{width:100%; margin-top:10px; background:none; border:none; color:var(--muted); font-weight:700; cursor:pointer; padding:10px; min-height:44px}
+  .btn-cancel:hover{color:var(--ink); text-decoration:underline}
+  .form-error{
+    display:none; background:var(--coral-bg); color:var(--coral); font-weight:700;
+    border-radius:14px; padding:12px 16px; margin-bottom:16px; font-size:.97rem;
+  }
+  .form-error.show{display:block}
+  .save-note{margin:16px 0 0; font-size:.9rem; color:var(--muted); text-align:center}
+
+  /* ---------- reminders list ---------- */
+  .list-head{display:flex; align-items:baseline; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:6px}
+  .count-pill{background:var(--plum-bg); color:var(--primary); font-weight:900; border-radius:999px; padding:4px 14px; font-size:.9rem; white-space:nowrap}
+  .next-up{
+    display:none; margin:14px 0 18px; padding:18px 22px; border-radius:var(--radius);
+    background:var(--primary); color:var(--primary-ink); box-shadow:var(--shadow-sm);
+  }
+  .next-up.show{display:block}
+  .next-up .small{font-size:.85rem; font-weight:900; letter-spacing:.07em; text-transform:uppercase; opacity:.85}
+  .next-up .big{font-family:"DM Serif Display",Georgia,serif; font-size:1.7rem; line-height:1.2; margin-top:3px}
+  .empty{padding:38px 28px; text-align:center}
+  .empty .empty-icon{
+    width:72px;height:72px;margin:0 auto 16px;border-radius:50%;background:var(--plum-bg);
+    display:flex;align-items:center;justify-content:center;color:var(--primary);
+  }
+  .empty h3{font-family:"DM Serif Display",Georgia,serif; font-weight:400; font-size:1.5rem; margin:0 0 8px}
+  .empty p{color:var(--muted); margin:0 auto; max-width:26em}
+  .reminder{padding:22px; margin-bottom:16px}
+  .reminder-top{display:flex; gap:18px; align-items:flex-start}
+  .days-box{
+    flex:0 0 auto; width:92px; text-align:center; border-radius:18px; padding:14px 6px 11px;
+    background:var(--plum-bg); color:var(--primary);
+  }
+  .days-box.soon{background:var(--coral-bg); color:var(--coral)}
+  .days-box.today{background:var(--gold-bg); color:var(--gold)}
+  .days-num{font-family:"DM Serif Display",Georgia,serif; font-size:2.5rem; line-height:1}
+  .days-word{font-size:.8rem; font-weight:900; letter-spacing:.06em; text-transform:uppercase; margin-top:4px}
+  .reminder-main{flex:1 1 auto; min-width:0}
+  .reminder-name{font-size:1.32rem; font-weight:900; line-height:1.25; margin:2px 0 3px; overflow-wrap:anywhere}
+  .who-tag{
+    display:inline-block; background:var(--teal-bg); color:var(--teal); font-weight:900;
+    font-size:.8rem; border-radius:999px; padding:2px 11px; vertical-align:2px; margin-left:6px;
+  }
+  .reminder-date{color:var(--muted); margin:0; font-size:.99rem}
+  .reminder-status{font-weight:900; margin:8px 0 0}
+  .reminder-status.soon{color:var(--coral)}
+  .reminder-status.today{color:var(--gold)}
+  .gift-line{
+    margin-top:16px; padding:15px 17px; border-radius:16px; background:var(--surface2);
+    border:1px dashed var(--line); display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+  }
+  .gift-line .gift-icon{color:var(--primary); flex:0 0 auto; display:flex}
+  .gift-line .gift-text{flex:1 1 220px; min-width:0}
+  .gift-line .gift-title{font-weight:900}
+  .gift-line .gift-sub{color:var(--muted); font-size:.93rem}
+  .gift-price{font-weight:900; font-size:1.15rem; white-space:nowrap}
+  .gift-price small{display:block; font-size:.78rem; font-weight:700; color:var(--teal); text-align:right}
+  .reminder-actions{display:flex; gap:8px; margin-top:14px; flex-wrap:wrap}
+  .mini-btn{
+    min-height:44px; padding:9px 18px; border-radius:999px; border:2px solid var(--line);
+    background:none; color:var(--ink); font-weight:800; cursor:pointer; font-size:.95rem;
+  }
+  .mini-btn:hover{border-color:var(--primary); color:var(--primary)}
+  .mini-btn.danger:hover{border-color:var(--coral); color:var(--coral)}
+  .shop-link-btn{
+    display:inline-flex; align-items:center; min-height:44px; padding:9px 18px; border-radius:999px;
+    background:var(--primary); color:var(--primary-ink); font-weight:900; text-decoration:none; font-size:.95rem;
+  }
+  .shop-link-btn:hover{background:var(--primary-hover)}
+
+  /* ---------- gifts ---------- */
+  .gifts{padding:44px 0 6px}
+  .gifts-sub{color:var(--muted); margin:0 0 22px; max-width:44em}
+  .gift-grid{display:grid; grid-template-columns:1.35fr 1fr 1fr; gap:18px}
+  .gift-card{padding:26px; display:flex; flex-direction:column}
+  .gift-card.featured{background:var(--primary); color:var(--primary-ink); border-color:transparent}
+  .gift-card .g-icon{
+    width:56px;height:56px;border-radius:16px;background:var(--plum-bg);color:var(--primary);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .gift-card.featured .g-icon{background:rgba(255,255,255,.18); color:inherit}
+  .gift-card h3{margin:0 0 6px; font-size:1.25rem; line-height:1.25}
+  .gift-card p{margin:0 0 18px; color:var(--muted); font-size:.98rem; flex:1}
+  .gift-card.featured p{color:inherit; opacity:.88}
+  .g-price{font-family:"DM Serif Display",Georgia,serif; font-size:2.1rem; line-height:1}
+  .g-price-note{font-weight:800; font-size:.9rem; color:var(--teal); margin:5px 0 16px}
+  .gift-card.featured .g-price-note{color:inherit; opacity:.9}
+  .gift-card .btn{align-self:flex-start}
+  .featured .btn{background:var(--surface); color:var(--primary)}
+  @media (prefers-color-scheme: dark){ .featured .btn{background:#33102a; color:#f7effc} }
+  .gifts-foot{color:var(--muted); font-size:.93rem; margin:16px 0 0}
+
+  /* ---------- how / privacy ---------- */
+  .info-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; padding:40px 0 54px}
+  .info-card{padding:26px}
+  .info-card h2{font-family:"DM Serif Display",Georgia,serif; font-weight:400; font-size:1.5rem; margin:0 0 14px}
+  .steps{margin:0; padding:0; list-style:none; counter-reset:step}
+  .steps li{counter-increment:step; display:flex; gap:14px; margin-bottom:14px; align-items:flex-start}
+  .steps li:last-child{margin-bottom:0}
+  .steps li::before{
+    content:counter(step); flex:0 0 auto; width:34px; height:34px; border-radius:50%;
+    background:var(--plum-bg); color:var(--primary); font-weight:900;
+    display:flex; align-items:center; justify-content:center; margin-top:1px;
+  }
+  .info-card p{margin:0 0 12px; color:var(--muted)}
+  .info-card p:last-child{margin-bottom:0}
+  .info-card strong{color:var(--ink)}
+  footer{border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:.95rem}
+  footer .wrap{display:flex; flex-wrap:wrap; gap:10px 26px; justify-content:space-between; align-items:center}
+
+  .toast{
+    position:fixed; left:50%; transform:translate(-50%,140%); bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--ink); color:var(--bg); padding:14px 20px; border-radius:16px; box-shadow:var(--shadow);
+    display:flex; gap:16px; align-items:center; z-index:50; max-width:calc(100vw - 32px);
+    transition:transform .25s ease; font-weight:700;
+  }
+  .toast.show{transform:translate(-50%,0)}
+  .toast button{background:none;border:none;color:var(--gold);font-weight:900;cursor:pointer;min-height:44px;padding:6px 4px;font-size:1rem}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto} .toast,.btn{transition:none}
+  }
+
+  @media (max-width:880px){
+    .hero{padding-top:26px}
+    .hero-grid{grid-template-columns:1fr; gap:24px}
+    .hero-img img{aspect-ratio:16/10}
+    .main-grid{grid-template-columns:1fr}
+    .form-card{position:static}
+    .gift-grid{grid-template-columns:1fr}
+    .info-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:480px){
+    body{font-size:16px}
+    .wrap{padding:0 16px}
+    .reminder-top{gap:14px}
+    .days-box{width:78px}
+    .days-num{font-size:2.1rem}
+    .form-card,.reminder,.gift-card,.info-card{padding:20px}
+    .hero-actions .btn{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="preview-pill"><span class="dot"></span> Preview</span>
+      <h1>Never miss a <span class="accent">birthday</span> again</h1>
+      <p class="lede">Add the birthdays of the people you love. This page counts down the days for you and suggests a personalised gift from Hanzala Gifts — so you are ready in good time, every time.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#add">Add a birthday</a>
+        <a class="btn btn-ghost" href="https://www.hanzalagifts.com/" target="_blank" rel="noopener">Visit Hanzala Gifts</a>
+      </div>
+      <p class="hero-note">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span><strong>Private by design:</strong> in this preview your reminders save only in this browser, on this device. Nothing is sent to Hanzala Gifts or anywhere else.</span>
+      </p>
+    </div>
+    <div class="hero-img">
+      <img src="assets/birthday-illustration.webp" alt="Illustration of a personalised mug with a gold heart, a birthday cake with candles, balloons and a wrapped gift box">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="main-grid">
+
+    <section class="card form-card" id="add" aria-labelledby="form-heading">
+      <h2 id="form-heading">Add a birthday</h2>
+      <p class="form-sub">Three quick details — that is all it takes.</p>
+      <div class="form-error" id="form-error" role="alert"></div>
+      <form id="reminder-form" novalidate>
+        <div class="field">
+          <label for="name">Their name</label>
+          <input type="text" id="name" name="name" placeholder="e.g. Fatima" autocomplete="off" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="date">Birthday date <span class="hint">— the day and month matter most</span></label>
+          <input type="date" id="date" name="date">
+        </div>
+        <div class="field">
+          <label for="who">Who is it for?</label>
+          <select id="who" name="who">
+            <option value="">Choose one…</option>
+            <option>Mum</option>
+            <option>Dad</option>
+            <option>Wife</option>
+            <option>Husband</option>
+            <option>Sister</option>
+            <option>Brother</option>
+            <option>Son</option>
+            <option>Daughter</option>
+            <option>Friend</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" type="submit" id="submit-btn">Save reminder</button>
+        <button class="btn-cancel" type="button" id="cancel-edit" hidden>Cancel editing</button>
+      </form>
+      <p class="save-note">Browser reminder saves on this device. Email signup below is optional.</p>
+    </section>
+
+    <section aria-labelledby="list-heading">
+      <div class="list-head">
+        <h2 id="list-heading">Your reminders</h2>
+        <span class="count-pill" id="count-pill" hidden></span>
+      </div>
+      <div class="next-up" id="next-up" aria-live="polite"></div>
+      <div id="list"></div>
+      <div class="card empty" id="empty">
+        <div class="empty-icon">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.2C7.5 3.6 12 3.4 12 8zM12 8s4.5.2 4.5-2.2C16.5 3.6 12 3.4 12 8z"/></svg>
+        </div>
+        <h3>No birthdays saved yet</h3>
+        <p>Add your first one with the form — your mum, your wife, a good friend — and the countdown starts straight away.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="gifts" aria-labelledby="gifts-heading">
+    <h2 id="gifts-heading">Gift ideas, ready when you are</h2>
+    <p class="gifts-sub">Personalised gifts from Hanzala Gifts, made with your photo or message. Prices below are the shop's current prices.</p>
+    <div class="gift-grid">
+      <article class="card gift-card featured">
+        <div class="g-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M7 5.5c0-1 .8-1.2.8-2.2M11 5.5c0-1 .8-1.2.8-2.2"/></svg>
+        </div>
+        <h3>Personalised Mug</h3>
+        <p>The birthday favourite — their photo, name or your own message on a mug they will use every single day.</p>
+        <div class="g-price">£14.99</div>
+        <div class="g-price-note">Postage included</div>
+        <a class="btn" href="https://www.hanzalagifts.com/" target="_blank" rel="noopener">Order at Hanzala Gifts</a>
+      </article>
+      <article class="card gift-card">
+        <div class="g-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+        </div>
+        <h3>Personalised Phone Case</h3>
+        <p>A favourite photo they carry everywhere — perfect for a friend, brother or sister.</p>
+        <div class="g-price">£16.99</div>
+        <div class="g-price-note">Plus £2.99 postage</div>
+        <a class="btn btn-ghost" href="https://www.hanzalagifts.com/" target="_blank" rel="noopener">See it in the shop</a>
+      </article>
+      <article class="card gift-card">
+        <div class="g-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 4L3 7.5 5.2 11 8 9.6V20h8V9.6l2.8 1.4L21 7.5 15.5 4a3.5 3.5 0 0 1-7 0z"/></svg>
+        </div>
+        <h3>Personalised T-Shirt</h3>
+        <p>Their name, photo or a fun message printed on a T-shirt — a gift that gets a smile.</p>
+        <div class="g-price">£17.99</div>
+        <div class="g-price-note">Plus £2.99 postage</div>
+        <a class="btn btn-ghost" href="https://www.hanzalagifts.com/" target="_blank" rel="noopener">See it in the shop</a>
+      </article>
+    </div>
+    <p class="gifts-foot">Personalised gifts take a little time to make, so ordering a week or two before the birthday is a good idea.</p>
+  </section>
+
+  <section class="card info-card" style="margin:24px 0"><h2>Email reminder signup</h2><p>Want us to email you before the birthday? Add your email and the birthday date.</p><form id="email-form"><label>Your email <input required type="email" name="email" style="width:100%;padding:10px;margin:6px 0"></label><label>Birthday person <input required name="person" style="width:100%;padding:10px;margin:6px 0"></label><label>Birthday date <input required type="date" name="birthday" style="width:100%;padding:10px;margin:6px 0"></label><label style="display:block;margin:10px 0"><input required type="checkbox" name="consent"> I agree Hanzala Gifts can email me a birthday reminder.</label><button class="btn btn-primary" type="submit">Join email reminders</button><p id="email-status" aria-live="polite"></p></form></section>
+<script>document.getElementById('email-form').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);f.append('_subject','Birthday Reminder signup - Hanzala Gifts');f.append('source','birthday-reminder.html');const st=document.getElementById('email-status');st.textContent='Sending...';try{const r=await fetch('https://formsubmit.co/ajax/munayemkhan.bd@gmail.com',{method:'POST',body:f,headers:{Accept:'application/json'}});if(!r.ok)throw 0;st.textContent='Thank you - you are on the email reminder list.';e.target.reset()}catch(_){st.textContent='Sorry, signup did not send. Please try again.'}})</script>
+<div class="info-grid">
+    <section class="card info-card" aria-labelledby="how-heading">
+      <h2 id="how-heading">How it works</h2>
+      <ol class="steps">
+        <li><span><strong>Add a name and birthday.</strong> Mum, Dad, your wife, a friend — anyone you never want to forget.</span></li>
+        <li><span><strong>See the days left.</strong> Your reminders stay sorted, with the next birthday always at the top.</span></li>
+        <li><span><strong>Pick a gift in good time.</strong> Each reminder suggests a personalised gift with its real price.</span></li>
+      </ol>
+    </section>
+    <section class="card info-card" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Your privacy</h2>
+      <p>Browser reminders are saved only on this device. If you join the email list below, your email, name and birthday date are sent to Hanzala Gifts so we can email you a reminder before the date. We will not use it for anything else, and you can ask us to remove it any time.</p><p>Clearing your browser data will remove browser reminders.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Hanzala Gifts — personalised gifts made with love.</span>
+    <a href="https://www.hanzalagifts.com/" target="_blank" rel="noopener">hanzalagifts.com</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toast-text"></span>
+  <button type="button" id="toast-undo" hidden>Undo</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var STORAGE_KEY = "hanzala-birthday-reminders-v1";
+  var SHOP_URL = "https://www.hanzalagifts.com/";
+
+  var form = document.getElementById("reminder-form");
+  var nameInput = document.getElementById("name");
+  var dateInput = document.getElementById("date");
+  var whoInput = document.getElementById("who");
+  var submitBtn = document.getElementById("submit-btn");
+  var cancelBtn = document.getElementById("cancel-edit");
+  var errorBox = document.getElementById("form-error");
+  var listEl = document.getElementById("list");
+  var emptyEl = document.getElementById("empty");
+  var countPill = document.getElementById("count-pill");
+  var nextUpEl = document.getElementById("next-up");
+  var toast = document.getElementById("toast");
+  var toastText = document.getElementById("toast-text");
+  var toastUndo = document.getElementById("toast-undo");
+
+  var reminders = load();
+  var editingId = null;
+  var lastDeleted = null;
+  var toastTimer = null;
+  var storageWorks = true;
+
+  function load(){
+    try{
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if(!raw) return [];
+      var parsed = JSON.parse(raw);
+      if(!Array.isArray(parsed)) return [];
+      return parsed.filter(function(r){
+        return r && typeof r.name === "string" && typeof r.date === "string" && typeof r.who === "string";
+      });
+    }catch(e){ return []; }
+  }
+  function save(){
+    try{
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(reminders));
+      storageWorks = true;
+    }catch(e){ storageWorks = false; }
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function parseDate(value){
+    var parts = String(value).split("-");
+    if(parts.length !== 3) return null;
+    var y = parseInt(parts[0],10), m = parseInt(parts[1],10), d = parseInt(parts[2],10);
+    if(!y || m < 1 || m > 12 || d < 1 || d > 31) return null;
+    return {year:y, month:m, day:d};
+  }
+  function isLeap(y){ return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  function occurrenceInYear(month, day, year){
+    var d = day;
+    if(month === 2 && day === 29 && !isLeap(year)) d = 28; /* 29 Feb birthdays: celebrate 28 Feb in non-leap years */
+    return new Date(year, month - 1, d);
+  }
+  function startOfToday(){
+    var now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+  function nextBirthday(dateStr){
+    var p = parseDate(dateStr);
+    if(!p) return null;
+    var today = startOfToday();
+    var candidate = occurrenceInYear(p.month, p.day, today.getFullYear());
+    if(candidate < today) candidate = occurrenceInYear(p.month, p.day, today.getFullYear() + 1);
+    var days = Math.round((Date.UTC(candidate.getFullYear(), candidate.getMonth(), candidate.getDate()) -
+                           Date.UTC(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000);
+    var turning = null;
+    if(p.year < today.getFullYear()){
+      var age = candidate.getFullYear() - p.year;
+      if(age >= 1 && age <= 110) turning = age;
+    }
+    return {date:candidate, days:days, turning:turning, birthYear:p.year};
+  }
+  function formatDate(d){
+    return d.toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  }
+  function daysPhrase(days){
+    if(days === 0) return "Today";
+    if(days === 1) return "Tomorrow";
+    if(days === 7) return "In 1 week";
+    if(days < 30) return "In " + days + " days";
+    var weeks = Math.round(days / 7);
+    if(days < 60) return "In " + days + " days (about " + weeks + " weeks)";
+    var months = Math.round(days / 30.44);
+    return "In " + days + " days (about " + months + (months === 1 ? " month" : " months") + ")";
+  }
+  function statusText(days, name){
+    if(days === 0) return "It is " + name + "'s birthday today — send your wishes now!";
+    if(days === 1) return "Tomorrow! Last chance to sort a gift and a card.";
+    if(days <= 7) return "Coming up this week — order the gift now.";
+    if(days <= 21) return "A good time to order a personalised gift.";
+    return "Plenty of time — the countdown is running.";
+  }
+  function giftFor(who){
+    if(who === "Friend" || who === "Brother" || who === "Sister"){
+      return {title:"Personalised Phone Case", sub:"A favourite photo they carry everywhere.", price:"£16.99", note:"+ £2.99 postage"};
+    }
+    if(who === "Son" || who === "Daughter"){
+      return {title:"Personalised T-Shirt", sub:"Their name or photo printed on a T-shirt.", price:"£17.99", note:"+ £2.99 postage"};
+    }
+    return {title:"Personalised Mug", sub:"Their photo or your message, used every day.", price:"£14.99", note:"postage included"};
+  }
+
+  function showToast(message, undoable){
+    toastText.textContent = message;
+    toastUndo.hidden = !undoable;
+    toast.classList.add("show");
+    if(toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function(){ toast.classList.remove("show"); }, 6000);
+  }
+  toastUndo.addEventListener("click", function(){
+    if(lastDeleted){
+      reminders.push(lastDeleted);
+      lastDeleted = null;
+      save(); render();
+      showToast("Reminder restored.", false);
+    }
+  });
+
+  function render(){
+    var enriched = reminders.map(function(r){
+      return {r:r, info:nextBirthday(r.date)};
+    }).filter(function(x){ return x.info; });
+    enriched.sort(function(a,b){ return a.info.days - b.info.days; });
+
+    emptyEl.style.display = enriched.length ? "none" : "";
+    countPill.hidden = !enriched.length;
+    if(enriched.length){
+      countPill.textContent = enriched.length + (enriched.length === 1 ? " birthday saved" : " birthdays saved");
+      var first = enriched[0];
+      nextUpEl.innerHTML =
+        '<div class="small">Next birthday</div>' +
+        '<div class="big">' + escapeHtml(first.r.name) + " — " +
+          (first.info.days === 0 ? "today!" : first.info.days === 1 ? "tomorrow!" : "in " + first.info.days + " days") +
+        "</div>";
+      nextUpEl.classList.add("show");
+    }else{
+      nextUpEl.classList.remove("show");
+      nextUpEl.innerHTML = "";
+    }
+
+    listEl.innerHTML = enriched.map(function(x){
+      var r = x.r, info = x.info, gift = giftFor(r.who);
+      var mood = info.days === 0 ? "today" : (info.days <= 7 ? "soon" : "");
+      var turning = info.turning ? " · Turning " + info.turning : "";
+      return '' +
+      '<article class="card reminder">' +
+        '<div class="reminder-top">' +
+          '<div class="days-box ' + mood + '" aria-hidden="true">' +
+            '<div class="days-num">' + info.days + '</div>' +
+            '<div class="days-word">' + (info.days === 1 ? "day left" : "days left") + '</div>' +
+          '</div>' +
+          '<div class="reminder-main">' +
+            '<div class="reminder-name">' + escapeHtml(r.name) +
+              '<span class="who-tag">' + escapeHtml(r.who) + '</span></div>' +
+            '<p class="reminder-date">' + formatDate(info.date) + turning + '</p>' +
+            '<p class="reminder-status ' + mood + '">' + escapeHtml(daysPhrase(info.days)) + ' — ' + escapeHtml(statusText(info.days, r.name)) + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="gift-line">' +
+          '<span class="gift-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.2C7.5 3.6 12 3.4 12 8zM12 8s4.5.2 4.5-2.2C16.5 3.6 12 3.4 12 8z"/></svg></span>' +
+          '<span class="gift-text"><span class="gift-title">Gift idea: ' + gift.title + '</span><br>' +
+          '<span class="gift-sub">' + gift.sub + '</span></span>' +
+          '<span class="gift-price">' + gift.price + (gift.note ? '<small>' + gift.note + '</small>' : '') + '</span>' +
+        '</div>' +
+        '<div class="reminder-actions">' +
+          '<a class="shop-link-btn" href="' + SHOP_URL + '" target="_blank" rel="noopener">Order this gift</a>' +
+          '<button class="mini-btn" type="button" data-edit="' + escapeHtml(r.id) + '">Edit</button>' +
+          '<button class="mini-btn danger" type="button" data-delete="' + escapeHtml(r.id) + '" aria-label="Delete reminder for ' + escapeHtml(r.name) + '">Delete</button>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  function setError(message){
+    if(message){
+      errorBox.textContent = message;
+      errorBox.classList.add("show");
+    }else{
+      errorBox.textContent = "";
+      errorBox.classList.remove("show");
+    }
+  }
+  function resetForm(){
+    form.reset();
+    editingId = null;
+    submitBtn.textContent = "Save reminder";
+    cancelBtn.hidden = true;
+    setError("");
+  }
+
+  form.addEventListener("submit", function(event){
+    event.preventDefault();
+    var name = nameInput.value.trim();
+    var date = dateInput.value;
+    var who = whoInput.value;
+    if(!name){ setError("Please add their name."); nameInput.focus(); return; }
+    if(!date || !parseDate(date)){ setError("Please choose the birthday date."); dateInput.focus(); return; }
+    if(!who){ setError("Please choose who it is for."); whoInput.focus(); return; }
+    setError("");
+
+    if(editingId){
+      reminders = reminders.map(function(r){
+        return r.id === editingId ? {id:r.id, name:name, date:date, who:who} : r;
+      });
+      save(); render(); resetForm();
+      showToast("Reminder updated for " + name + ".", false);
+      return;
+    }
+
+    var duplicate = reminders.some(function(r){
+      return r.name.toLowerCase() === name.toLowerCase() && r.date === date;
+    });
+    if(duplicate){
+      setError(name + " is already saved with that birthday — find them in your reminders below.");
+      return;
+    }
+
+    reminders.push({
+      id: "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      name:name, date:date, who:who
+    });
+    save(); render(); resetForm();
+    var info = nextBirthday(date);
+    var when = info.days === 0 ? "today" : info.days === 1 ? "tomorrow" : "in " + info.days + " days";
+    showToast("Saved — " + name + "'s birthday is " + when + "." +
+      (storageWorks ? "" : " (This browser could not save it for next time.)"), false);
+    document.getElementById("list-heading").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  cancelBtn.addEventListener("click", resetForm);
+
+  listEl.addEventListener("click", function(event){
+    var editBtn = event.target.closest("[data-edit]");
+    var deleteBtn = event.target.closest("[data-delete]");
+    if(editBtn){
+      var target = reminders.filter(function(r){ return r.id === editBtn.getAttribute("data-edit"); })[0];
+      if(!target) return;
+      editingId = target.id;
+      nameInput.value = target.name;
+      dateInput.value = target.date;
+      whoInput.value = target.who;
+      submitBtn.textContent = "Save changes";
+      cancelBtn.hidden = false;
+      setError("");
+      document.getElementById("add").scrollIntoView({behavior:"smooth", block:"start"});
+      nameInput.focus();
+    }
+    if(deleteBtn){
+      var id = deleteBtn.getAttribute("data-delete");
+      var removed = reminders.filter(function(r){ return r.id === id; })[0];
+      reminders = reminders.filter(function(r){ return r.id !== id; });
+      if(editingId === id) resetForm();
+      save(); render();
+      lastDeleted = removed || null;
+      showToast("Reminder deleted" + (removed ? " for " + removed.name : "") + ".", !!removed);
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
